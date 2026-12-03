@@ -11,6 +11,7 @@ import {
 } from "@/app/actions/admin";
 import type { TicketPriceRecord } from "@/db/schema";
 import {
+  resolveTicketThemes,
   TICKET_THEME_OPTIONS,
   type TicketCardThemeId,
 } from "@/lib/ticket-themes";
@@ -189,88 +190,111 @@ export function TicketManagerClient({
             above.
           </p>
         ) : (
-          tickets.map((tier) => (
-            <div
-              key={tier.id}
-              className="flex flex-col justify-between gap-4 rounded-2xl border border-[#e5d8de] bg-white p-5 shadow-xs sm:flex-row sm:items-center"
-            >
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="font-bold text-[#350d1c]">{tier.name}</h3>
-                  <span className="rounded-lg bg-[#fdf0f5] px-2.5 py-0.5 text-sm font-bold text-[#7c1438]">
-                    {formatLkr(tier.priceLkr)}
-                  </span>
-                  {tier.isHighlighted && (
-                    <span className="rounded-full bg-[#7c1438] px-2.5 py-0.5 text-[10px] font-bold text-[#fff5e1] uppercase">
-                      Velvet Highlight
-                    </span>
-                  )}
+          (() => {
+            const themeMap = resolveTicketThemes(tickets);
+            return tickets.map((tier) => {
+              const theme = themeMap.get(tier.id)!;
+              return (
+                <div
+                  key={tier.id}
+                  className={`relative flex flex-col justify-between gap-4 overflow-hidden rounded-2xl p-5 transition sm:flex-row sm:items-center ${theme.cardClass}`}
+                >
+                  {/* Top Color Accent Strip */}
+                  <div
+                    aria-hidden="true"
+                    className={`absolute top-0 right-0 left-0 h-1.5 ${theme.accentBarClass}`}
+                  />
+
+                  <div className="min-w-0 pt-0.5">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <h3 className={`text-base font-bold ${theme.titleClass}`}>
+                        {tier.name}
+                      </h3>
+                      <span
+                        className={`rounded-lg px-2.5 py-0.5 text-sm font-bold ${
+                          theme.isDark
+                            ? "bg-white/15 text-[#ffe29a]"
+                            : "bg-white/75 text-[#7c1438] ring-1 ring-[#9d174d]/15"
+                        }`}
+                      >
+                        {formatLkr(tier.priceLkr)}
+                      </span>
+                    </div>
+                    {tier.subtitle && (
+                      <p className={`mt-1 text-xs ${theme.subtitleClass}`}>
+                        {tier.subtitle}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="flex shrink-0 flex-wrap items-center gap-2">
+                    <select
+                      aria-label="Card color theme"
+                      value={tier.cardTheme || "auto"}
+                      disabled={mutating}
+                      onChange={(e) => {
+                        const nextTheme = e.target.value as TicketCardThemeId;
+                        startTransition(async () => {
+                          await updateTicketPriceThemeAction(
+                            tier.id,
+                            nextTheme
+                          );
+                        });
+                      }}
+                      className="rounded-xl border border-[#d9c8d0] bg-white/95 px-3 py-2 text-xs font-semibold text-[#350d1c] shadow-xs"
+                    >
+                      {TICKET_THEME_OPTIONS.map((opt) => (
+                        <option key={opt.value} value={opt.value}>
+                          {opt.label}
+                        </option>
+                      ))}
+                    </select>
+
+                    <select
+                      aria-label="Ticket status"
+                      value={tier.status}
+                      disabled={mutating}
+                      onChange={(e) => {
+                        const nextStatus = e.target.value as
+                          | "available"
+                          | "limited"
+                          | "sold_out"
+                          | "coming_soon";
+                        startTransition(async () => {
+                          await updateTicketPriceStatusAction(
+                            tier.id,
+                            nextStatus
+                          );
+                        });
+                      }}
+                      className="rounded-xl border border-[#d9c8d0] bg-white/95 px-3 py-2 text-xs font-semibold text-[#350d1c] shadow-xs"
+                    >
+                      <option value="available">Available</option>
+                      <option value="limited">Limited</option>
+                      <option value="sold_out">Sold Out</option>
+                      <option value="coming_soon">Coming Soon</option>
+                    </select>
+
+                    <button
+                      type="button"
+                      disabled={mutating}
+                      onClick={() => {
+                        if (confirm(`Delete "${tier.name}"?`)) {
+                          startTransition(async () => {
+                            await deleteTicketPriceAction(tier.id);
+                          });
+                        }
+                      }}
+                      className="rounded-xl border border-rose-200 bg-white/95 p-2.5 text-rose-700 shadow-xs transition hover:bg-rose-50"
+                      title="Delete ticket price"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
                 </div>
-                {tier.subtitle && (
-                  <p className="mt-1 text-xs text-[#744b5c]">{tier.subtitle}</p>
-                )}
-              </div>
-
-              <div className="flex flex-wrap shrink-0 items-center gap-2">
-                <select
-                  aria-label="Card color theme"
-                  defaultValue={tier.cardTheme || "auto"}
-                  disabled={mutating}
-                  onChange={(e) => {
-                    const nextTheme = e.target.value as TicketCardThemeId;
-                    startTransition(async () => {
-                      await updateTicketPriceThemeAction(tier.id, nextTheme);
-                    });
-                  }}
-                  className="rounded-xl border border-[#d9c8d0] bg-[#fcf9fa] px-3 py-2 text-xs font-semibold text-[#350d1c]"
-                >
-                  {TICKET_THEME_OPTIONS.map((opt) => (
-                    <option key={opt.value} value={opt.value}>
-                      {opt.label}
-                    </option>
-                  ))}
-                </select>
-
-                <select
-                  aria-label="Ticket status"
-                  defaultValue={tier.status}
-                  disabled={mutating}
-                  onChange={(e) => {
-                    const nextStatus = e.target.value as
-                      | "available"
-                      | "limited"
-                      | "sold_out"
-                      | "coming_soon";
-                    startTransition(async () => {
-                      await updateTicketPriceStatusAction(tier.id, nextStatus);
-                    });
-                  }}
-                  className="rounded-xl border border-[#d9c8d0] bg-[#fcf9fa] px-3 py-2 text-xs font-semibold text-[#350d1c]"
-                >
-                  <option value="available">Available</option>
-                  <option value="limited">Limited</option>
-                  <option value="sold_out">Sold Out</option>
-                  <option value="coming_soon">Coming Soon</option>
-                </select>
-
-                <button
-                  type="button"
-                  disabled={mutating}
-                  onClick={() => {
-                    if (confirm(`Delete "${tier.name}"?`)) {
-                      startTransition(async () => {
-                        await deleteTicketPriceAction(tier.id);
-                      });
-                    }
-                  }}
-                  className="rounded-xl border border-rose-200 bg-rose-50 p-2.5 text-rose-700 transition hover:bg-rose-100"
-                  title="Delete ticket price"
-                >
-                  <Trash2 className="h-4 w-4" />
-                </button>
-              </div>
-            </div>
-          ))
+              );
+            });
+          })()
         )}
       </div>
     </div>

@@ -180,7 +180,7 @@ export default async function HomePage() {
                 <div className="mt-1 flex items-center justify-center gap-2.5 sm:gap-3">
                   <span className="h-px w-6 shrink-0 bg-gradient-to-r from-transparent to-[#be185d]/50 sm:w-10" />
                   <p className="text-[11px] font-semibold tracking-[0.26em] text-[#7c1438] uppercase sm:text-sm sm:tracking-[0.38em]">
-                    Adareta Mathakayak
+                    LIVE IN CONCERT
                   </p>
                   <span className="h-px w-6 shrink-0 bg-gradient-to-l from-transparent to-[#be185d]/50 sm:w-10" />
                 </div>

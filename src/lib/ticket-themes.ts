@@ -151,6 +151,7 @@ function inferThemeFromName(
   }
   if (
     n.includes("together") ||
+    n.includes("togather") ||
     n.includes("couple") ||
     n.includes("duo") ||
     n.includes("pair") ||

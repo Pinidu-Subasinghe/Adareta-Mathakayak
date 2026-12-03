@@ -44,7 +44,6 @@ export function RevealSection({
 
     observer.observe(el);
 
-    // Safety fallback so content can never get stuck invisible
     const fallbackTimer = window.setTimeout(() => setState("shown"), 1800);
 
     return () => {
@@ -78,7 +77,8 @@ export function InteractiveCard({
   className?: string;
 }) {
   const cardRef = useRef<HTMLDivElement | null>(null);
-  const [style, setStyle] = useState<React.CSSProperties>({});
+  const [transform, setTransform] = useState<string>("");
+  const [glowPos, setGlowPos] = useState<{ x: number; y: number } | null>(null);
 
   function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
     if (
@@ -95,16 +95,17 @@ export function InteractiveCard({
     const px = x / rect.width - 0.5;
     const py = y / rect.height - 0.5;
 
-    setStyle({
-      transform: `perspective(900px) rotateX(${(-py * 4).toFixed(2)}deg) rotateY(${(px * 4).toFixed(2)}deg) translateY(-4px)`,
-      backgroundImage: `radial-gradient(280px circle at ${x}px ${y}px, rgba(244, 114, 182, 0.14), transparent 70%)`,
-    });
+    setTransform(
+      `perspective(900px) rotateX(${(-py * 4).toFixed(2)}deg) rotateY(${(px * 4).toFixed(2)}deg) translateY(-4px)`
+    );
+    setGlowPos({ x, y });
   }
 
   function handleMouseLeave() {
-    setStyle({
-      transform: "perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)",
-    });
+    setTransform(
+      "perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)"
+    );
+    setGlowPos(null);
   }
 
   return (
@@ -112,9 +113,23 @@ export function InteractiveCard({
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      style={style}
-      className={cn("transition-transform duration-300 ease-out", className)}
+      style={transform ? { transform } : undefined}
+      className={cn(
+        "relative overflow-hidden transition-transform duration-300 ease-out",
+        className
+      )}
     >
+      {/* Dedicated hover sheen overlay so the card's own background gradient is NEVER overwritten */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-300"
+        style={{
+          opacity: glowPos ? 1 : 0,
+          background: glowPos
+            ? `radial-gradient(280px circle at ${glowPos.x}px ${glowPos.y}px, rgba(255, 228, 240, 0.16), transparent 70%)`
+            : undefined,
+        }}
+      />
       {children}
     </div>
   );
