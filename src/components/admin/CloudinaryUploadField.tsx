@@ -12,7 +12,7 @@ import {
 interface CloudinaryUploadFieldProps {
   name: string;
   publicIdFieldName?: string;
-  subfolder: "posters" | "artists" | "gallery" | "hero";
+  subfolder: "artists" | "gallery" | "hero";
   label: string;
   defaultValue?: string;
   placeholder?: string;

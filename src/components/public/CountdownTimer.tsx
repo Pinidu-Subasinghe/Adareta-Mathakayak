@@ -29,25 +29,19 @@ function pad(n: number) {
 
 export function CountdownTimer({ targetIso }: { targetIso: string }) {
   const targetMs = new Date(targetIso).getTime();
-  const [mounted, setMounted] = useState(false);
-  const [timeLeft, setTimeLeft] = useState<TimeLeft>({
-    days: 0,
-    hours: 0,
-    minutes: 0,
-    seconds: 0,
-    isLive: false,
-  });
+  const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(null);
 
   useEffect(() => {
-    setMounted(true);
-    setTimeLeft(computeTimeLeft(targetMs));
-    const timer = setInterval(() => {
-      setTimeLeft(computeTimeLeft(targetMs));
-    }, 1000);
-    return () => clearInterval(timer);
+    const update = () => setTimeLeft(computeTimeLeft(targetMs));
+    const initialFrame = window.requestAnimationFrame(update);
+    const timer = window.setInterval(update, 1000);
+    return () => {
+      window.cancelAnimationFrame(initialFrame);
+      window.clearInterval(timer);
+    };
   }, [targetMs]);
 
-  if (!mounted) {
+  if (!timeLeft) {
     return (
       <div className="grid grid-cols-2 gap-2.5 min-[380px]:grid-cols-4 sm:gap-5">
         {["Days", "Hours", "Minutes", "Seconds"].map((label) => (

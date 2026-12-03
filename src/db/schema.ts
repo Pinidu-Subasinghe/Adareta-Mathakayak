@@ -220,7 +220,6 @@ export const ticketPrices = pgTable(
     })
       .notNull()
       .default("auto"),
-    isHighlighted: boolean("is_highlighted").notNull().default(false),
     displayOrder: integer("display_order").notNull().default(0),
     isVisible: boolean("is_visible").notNull().default(true),
     createdAt: timestamp("created_at", { withTimezone: true })

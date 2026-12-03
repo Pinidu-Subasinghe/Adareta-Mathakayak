@@ -6,7 +6,7 @@ import { checkRateLimit } from "@/lib/rate-limit";
 import { getClientIp } from "@/lib/security";
 
 const requestSchema = z.object({
-  subfolder: z.enum(["posters", "artists", "gallery", "hero"]).default("gallery"),
+  subfolder: z.enum(["artists", "gallery", "hero"]).default("gallery"),
 });
 
 export async function POST(request: NextRequest) {

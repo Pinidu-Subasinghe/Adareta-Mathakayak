@@ -150,7 +150,6 @@ export const ticketPriceSchema = z.object({
       "imperial_gold",
     ])
     .default("auto"),
-  isHighlighted: z.boolean().default(false),
   displayOrder: z.coerce.number().int().min(0).max(999).default(0),
   isVisible: z.boolean().default(true),
 });

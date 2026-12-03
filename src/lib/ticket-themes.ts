@@ -212,8 +212,6 @@ export function resolveTicketThemes(
     let chosen: Exclude<TicketCardThemeId, "auto">;
     if (nameMatch && !used.has(nameMatch)) {
       chosen = nameMatch;
-    } else if (tier.isHighlighted && !used.has("deep_velvet")) {
-      chosen = "deep_velvet";
     } else {
       // Spread across hierarchy based on price position
       const scaledIdx =

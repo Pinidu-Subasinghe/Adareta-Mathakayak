@@ -2,11 +2,7 @@ import "server-only";
 import { z } from "zod";
 
 const serverEnvSchema = z.object({
-  NODE_ENV: z
-    .enum(["development", "test", "production"])
-    .default("development"),
   NEXT_PUBLIC_APP_URL: z.string().url().default("http://localhost:3000"),
-  NEXT_PUBLIC_SITE_NAME: z.string().min(1).default("Adareta Mathakayak"),
 
   DATABASE_URL: z
     .string()
@@ -20,12 +16,10 @@ const serverEnvSchema = z.object({
   BETTER_AUTH_SECRET: z
     .string()
     .min(32, "BETTER_AUTH_SECRET must be at least 32 characters long"),
-  BETTER_AUTH_URL: z.string().url().default("http://localhost:3000"),
 
   NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME: z.string().optional(),
   CLOUDINARY_API_KEY: z.string().optional(),
   CLOUDINARY_API_SECRET: z.string().optional(),
-  CLOUDINARY_UPLOAD_FOLDER: z.string().default("adareta-mathakayak"),
 });
 
 export type ServerEnv = z.infer<typeof serverEnvSchema>;

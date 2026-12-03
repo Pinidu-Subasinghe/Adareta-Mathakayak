@@ -21,24 +21,6 @@ export function isSafeHttpsUrl(value: string): boolean {
 }
 
 /**
- * Validates that an image URL is an HTTPS URL from Cloudinary or YouTube thumbnails.
- */
-export function isTrustedMediaUrl(value: string): boolean {
-  try {
-    const parsed = new URL(value);
-    if (parsed.protocol !== "https:") return false;
-    const allowedHosts = new Set([
-      "res.cloudinary.com",
-      "i.ytimg.com",
-      "img.youtube.com",
-    ]);
-    return allowedHosts.has(parsed.hostname);
-  } catch {
-    return false;
-  }
-}
-
-/**
  * Converts a YouTube or Vimeo link into a privacy-enhanced, strict embed URL.
  * Rejects all other hosts to prevent unsafe iframe injection.
  */

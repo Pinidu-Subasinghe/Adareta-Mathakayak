@@ -2,6 +2,9 @@ import "server-only";
 import { v2 as cloudinary } from "cloudinary";
 import { getServerEnv, isCloudinaryConfigured } from "@/lib/env";
 
+const BASE_UPLOAD_FOLDER = "adareta-mathakayak";
+const ALLOWED_SUBFOLDERS = new Set(["artists", "gallery", "hero"]);
+
 function configureCloudinary() {
   if (!isCloudinaryConfigured()) {
     throw new Error(
@@ -18,8 +21,6 @@ function configureCloudinary() {
   return env;
 }
 
-const ALLOWED_SUBFOLDERS = new Set(["posters", "artists", "gallery", "hero"]);
-
 /**
  * Generates a short-lived server-signed Cloudinary upload signature.
  * Only callable by authenticated admins; API secret never leaves the server.
@@ -29,7 +30,7 @@ export function createSignedUploadParams(subfolder: string = "gallery") {
   const safeSubfolder = ALLOWED_SUBFOLDERS.has(subfolder)
     ? subfolder
     : "gallery";
-  const folder = `${env.CLOUDINARY_UPLOAD_FOLDER}/${safeSubfolder}`;
+  const folder = `${BASE_UPLOAD_FOLDER}/${safeSubfolder}`;
   const timestamp = Math.floor(Date.now() / 1000);
 
   const paramsToSign = {

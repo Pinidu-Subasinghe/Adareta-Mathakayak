@@ -279,7 +279,6 @@ export async function createTicketPriceAction(
       status: formData.get("status") || "available",
       customTicketUrl: formData.get("customTicketUrl") || undefined,
       cardTheme: formData.get("cardTheme") || "auto",
-      isHighlighted: formData.get("isHighlighted") === "on",
       displayOrder: formData.get("displayOrder") || 0,
       isVisible: true,
     });
@@ -307,7 +306,6 @@ export async function createTicketPriceAction(
         status: parsed.data.status,
         customTicketUrl: parsed.data.customTicketUrl,
         cardTheme: parsed.data.cardTheme,
-        isHighlighted: parsed.data.isHighlighted,
         displayOrder: parsed.data.displayOrder,
         isVisible: parsed.data.isVisible,
       })

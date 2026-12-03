@@ -1,17 +1,5 @@
 @import "tailwindcss";
 
-:root {
-  --pearl-white: #fff9fb;
-  --blush-soft: #fdf0f5;
-  --rose-pink: #ec4899;
-  --velvet-deep: #6b1031;
-  --velvet-wine: #4b0920;
-  --velvet-rich: #8c1941;
-  --gold-light: #f2cf7e;
-  --gold-mid: #c58a36;
-  --gold-dark: #8c531c;
-}
-
 html {
   scroll-behavior: smooth;
 }
@@ -23,12 +11,6 @@ body {
 
 .font-display {
   font-family: "Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif;
-}
-
-.font-isi-indee {
-  font-family: var(--font-isi-indee), sans-serif;
-  font-weight: 400;
-  font-feature-settings: normal;
 }
 
 /* Rich 3D Metallic Gold Title tuned for Pearl White & Blush Backgrounds */
@@ -95,19 +77,6 @@ body {
     0 16px 40px -20px rgba(107, 16, 49, 0.18),
     0 2px 6px rgba(157, 23, 77, 0.04);
   backdrop-filter: blur(16px);
-}
-
-.velvet-glass-card {
-  background: linear-gradient(
-    160deg,
-    rgba(125, 21, 59, 0.92) 0%,
-    rgba(75, 9, 32, 0.96) 100%
-  );
-  border: 1px solid rgba(244, 194, 215, 0.26);
-  box-shadow:
-    0 22px 48px -18px rgba(75, 9, 32, 0.55),
-    inset 0 1px 0 rgba(255, 226, 238, 0.18);
-  backdrop-filter: blur(18px);
 }
 
 @keyframes floatSlow {

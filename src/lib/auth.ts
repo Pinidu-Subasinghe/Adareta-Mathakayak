@@ -10,13 +10,13 @@ let cachedAuth: ReturnType<typeof createAuth> | null = null;
 
 function createAuth() {
   const env = getServerEnv();
-  const isProd = env.NODE_ENV === "production";
+  const isProd = process.env.NODE_ENV === "production";
 
   return betterAuth({
-    appName: env.NEXT_PUBLIC_SITE_NAME,
-    baseURL: env.BETTER_AUTH_URL,
+    appName: "Adareta Mathakayak",
+    baseURL: env.NEXT_PUBLIC_APP_URL,
     secret: env.BETTER_AUTH_SECRET,
-    trustedOrigins: [env.NEXT_PUBLIC_APP_URL, env.BETTER_AUTH_URL],
+    trustedOrigins: [env.NEXT_PUBLIC_APP_URL],
     database: drizzleAdapter(getDb(), {
       provider: "pg",
       schema: {
@@ -28,8 +28,6 @@ function createAuth() {
     }),
     emailAndPassword: {
       enabled: true,
-      // Disable open self-registration until public user ticketing launches.
-      // Admin accounts are provisioned strictly via `npm run seed:admin`.
       disableSignUp: true,
       minPasswordLength: 12,
       maxPasswordLength: 128,
@@ -41,22 +39,22 @@ function createAuth() {
           type: "string",
           required: false,
           defaultValue: "user",
-          input: false, // Prevents mass-assignment of role from client requests!
+          input: false,
         },
       },
     },
     session: {
-      expiresIn: 60 * 60 * 24 * 7, // 7 days
-      updateAge: 60 * 60 * 24, // Rotate/refresh daily
+      expiresIn: 60 * 60 * 24 * 7,
+      updateAge: 60 * 60 * 24,
       cookieCache: {
         enabled: true,
-        maxAge: 60 * 5, // 5 minutes
+        maxAge: 60 * 5,
       },
     },
     rateLimit: {
       enabled: true,
-      window: 60, // 60 seconds
-      max: 20, // max 20 auth requests per window per IP
+      window: 60,
+      max: 20,
     },
     advanced: {
       useSecureCookies: isProd,
