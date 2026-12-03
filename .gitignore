@@ -30,9 +30,17 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# local env files
-.env*.local
+# environment variables (NEVER commit secrets)
 .env
+.env.*
+!.env.example
+
+# certificates & private keys
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
 
 # vercel
 .vercel
