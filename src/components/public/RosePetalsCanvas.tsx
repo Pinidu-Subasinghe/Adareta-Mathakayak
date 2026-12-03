@@ -145,8 +145,8 @@ export function RosePetalsCanvas() {
       window.matchMedia("(pointer: fine)").matches && width >= 768;
 
     const getTargetCount = () => {
-      if (width < 768) return prefersReduced ? 6 : 9;
-      return prefersReduced ? 12 : 30;
+      if (width < 768) return prefersReduced ? 8 : 12;
+      return prefersReduced ? 10 : 25;
     };
 
     const syncPetalCount = () => {

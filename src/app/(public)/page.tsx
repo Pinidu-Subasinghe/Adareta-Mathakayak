@@ -428,154 +428,153 @@ export default async function HomePage() {
               </p>
             </RevealSection>
 
-            {ticketPrices.length === 0 ? (
-              <RevealSection>
-                <div className="rose-glass-card mx-auto max-w-xl rounded-3xl p-7 text-center sm:p-10">
-                  <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#fce7f3] text-[#8b1840]">
-                    <Ticket className="h-7 w-7" />
-                  </span>
-                  <p className="mt-4 text-sm text-[#64253d]">
-                    Ticket categories will be announced shortly. Book directly
-                    via our official ticketing partner.
-                  </p>
-                </div>
-              </RevealSection>
-            ) : (
-              (() => {
-                const themeMap = resolveTicketThemes(ticketPrices);
-                return (
-                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
-                    {ticketPrices.map((tier, idx) => {
-                      const theme = themeMap.get(tier.id)!;
-                      const badge = ticketStatusBadge(
-                        tier.status,
-                        theme.isDark
-                      );
+            <RevealSection>
+              <div className="rose-glass-card overflow-hidden rounded-3xl p-4 sm:rounded-[2rem] sm:p-7 lg:p-8">
+                {ticketPrices.length === 0 ? (
+                  <div className="mx-auto max-w-xl py-8 text-center">
+                    <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#fce7f3] text-[#8b1840]">
+                      <Ticket className="h-7 w-7" />
+                    </span>
+                    <p className="mt-4 text-sm text-[#64253d]">
+                      Ticket categories will be announced shortly. Book directly
+                      via our official ticketing partner.
+                    </p>
+                  </div>
+                ) : (
+                  (() => {
+                    const themeMap = resolveTicketThemes(ticketPrices);
+                    return (
+                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6">
+                        {ticketPrices.map((tier) => {
+                          const theme = themeMap.get(tier.id)!;
+                          const badge = ticketStatusBadge(
+                            tier.status,
+                            theme.isDark
+                          );
 
-                      return (
-                        <RevealSection key={tier.id} delayMs={idx * 80}>
-                          <InteractiveCard
-                            className={`relative flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-3xl p-6 sm:p-7 ${theme.cardClass}`}
-                          >
-                            {/* Top Hierarchy Color Accent Strip */}
-                            <div
-                              aria-hidden="true"
-                              className={`absolute top-0 right-0 left-0 h-1.5 ${theme.accentBarClass}`}
-                            />
+                          return (
+                            <InteractiveCard
+                              key={tier.id}
+                              className={`relative flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-2xl p-6 sm:rounded-3xl sm:p-7 ${theme.cardClass}`}
+                            >
+                              {/* Top Hierarchy Color Accent Strip */}
+                              <div
+                                aria-hidden="true"
+                                className={`absolute top-0 right-0 left-0 h-1.5 ${theme.accentBarClass}`}
+                              />
 
-                            <div className="min-w-0 pt-1">
-                              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                                <span
-                                  className={`rounded-full border px-2.5 py-0.5 text-[10px] font-bold tracking-wider uppercase ${theme.tierPillClass}`}
+                              <div className="min-w-0 pt-1">
+                                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                                  <span
+                                    className={`rounded-full border px-2.5 py-0.5 text-[10px] font-bold tracking-wider uppercase ${theme.tierPillClass}`}
+                                  >
+                                    {theme.tierTag}
+                                  </span>
+                                  <span
+                                    className={`shrink-0 whitespace-nowrap rounded-full border px-3 py-0.5 text-[11px] font-semibold ${badge.cls}`}
+                                  >
+                                    {badge.text}
+                                  </span>
+                                </div>
+
+                                <h3
+                                  className={`font-display min-w-0 break-words text-2xl font-semibold sm:text-3xl ${theme.titleClass}`}
                                 >
-                                  {theme.tierTag}
-                                </span>
-                                <span
-                                  className={`shrink-0 whitespace-nowrap rounded-full border px-3 py-0.5 text-[11px] font-semibold ${badge.cls}`}
+                                  {tier.name}
+                                </h3>
+
+                                {tier.subtitle && (
+                                  <p
+                                    className={`mt-1.5 break-words text-xs font-medium ${theme.subtitleClass}`}
+                                  >
+                                    {tier.subtitle}
+                                  </p>
+                                )}
+
+                                <p
+                                  className={`mt-5 break-words text-3xl font-bold tracking-tight ${theme.priceClass}`}
                                 >
-                                  {badge.text}
-                                </span>
+                                  {formatLkr(tier.priceLkr)}
+                                </p>
+
+                                {tier.perks && tier.perks.length > 0 && (
+                                  <ul
+                                    className={`mt-6 space-y-2.5 border-t pt-5 text-sm ${theme.dividerClass} ${theme.perkTextClass}`}
+                                  >
+                                    {tier.perks.map((perk, pIdx) => (
+                                      <li
+                                        key={pIdx}
+                                        className="flex items-start gap-2.5"
+                                      >
+                                        <CheckCircle2
+                                          className={`mt-0.5 h-4 w-4 shrink-0 ${theme.perkIconClass}`}
+                                        />
+                                        <span className="min-w-0 break-words">
+                                          {perk}
+                                        </span>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                )}
                               </div>
 
-                              <h3
-                                className={`font-display min-w-0 break-words text-2xl font-semibold sm:text-3xl ${theme.titleClass}`}
-                              >
-                                {tier.name}
-                              </h3>
-
-                              {tier.subtitle && (
-                                <p
-                                  className={`mt-1.5 break-words text-xs font-medium ${theme.subtitleClass}`}
-                                >
-                                  {tier.subtitle}
-                                </p>
-                              )}
-
-                              <p
-                                className={`mt-5 break-words text-3xl font-bold tracking-tight ${theme.priceClass}`}
-                              >
-                                {formatLkr(tier.priceLkr)}
-                              </p>
-
-                              {tier.perks && tier.perks.length > 0 && (
-                                <ul
-                                  className={`mt-6 space-y-2.5 border-t pt-5 text-sm ${theme.dividerClass} ${theme.perkTextClass}`}
-                                >
-                                  {tier.perks.map((perk, pIdx) => (
-                                    <li
-                                      key={pIdx}
-                                      className="flex items-start gap-2.5"
-                                    >
-                                      <CheckCircle2
-                                        className={`mt-0.5 h-4 w-4 shrink-0 ${theme.perkIconClass}`}
-                                      />
-                                      <span className="min-w-0 break-words">
-                                        {perk}
-                                      </span>
-                                    </li>
-                                  ))}
-                                </ul>
-                              )}
-                            </div>
-
-                            {tier.customTicketUrl &&
-                              tier.status !== "sold_out" &&
-                              tier.status !== "coming_soon" && (
-                                <div
-                                  className={`mt-6 border-t pt-4 ${theme.dividerClass}`}
-                                >
-                                  <a
-                                    href={tier.customTicketUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className={`flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-2xl px-4 py-2.5 text-center text-xs font-semibold tracking-wide uppercase transition sm:rounded-full ${
-                                      theme.isDark
-                                        ? "bg-white/15 text-white hover:bg-white/25"
-                                        : "bg-[#6b1031]/10 text-[#6b1031] hover:bg-[#6b1031]/18"
-                                    }`}
+                              {tier.customTicketUrl &&
+                                tier.status !== "sold_out" &&
+                                tier.status !== "coming_soon" && (
+                                  <div
+                                    className={`mt-6 border-t pt-4 ${theme.dividerClass}`}
                                   >
-                                    <span>Book This Tier</span>
-                                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
-                                  </a>
-                                </div>
-                              )}
-                          </InteractiveCard>
-                        </RevealSection>
-                      );
-                    })}
-                  </div>
-                );
-              })()
-            )}
+                                    <a
+                                      href={tier.customTicketUrl}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className={`flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-2xl px-4 py-2.5 text-center text-xs font-semibold tracking-wide uppercase transition sm:rounded-full ${
+                                        theme.isDark
+                                          ? "bg-white/15 text-white hover:bg-white/25"
+                                          : "bg-[#6b1031]/10 text-[#6b1031] hover:bg-[#6b1031]/18"
+                                      }`}
+                                    >
+                                      <span>Book This Tier</span>
+                                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+                                    </a>
+                                  </div>
+                                )}
+                            </InteractiveCard>
+                          );
+                        })}
+                      </div>
+                    );
+                  })()
+                )}
 
-            {/* Main Tickets Ministry CTA at the end of Ticket Prices */}
-            {config.ticketsMinistryUrl && (
-              <RevealSection className="mt-10 sm:mt-12">
-                <div className="rose-glass-card mx-auto flex max-w-3xl flex-col items-center justify-between gap-5 rounded-3xl px-6 py-7 text-center sm:flex-row sm:px-8 sm:text-left">
-                  <div className="min-w-0">
-                    <p className="text-[11px] font-bold tracking-[0.22em] text-[#be185d] uppercase">
-                      Ready to Reserve Your Seats?
-                    </p>
-                    <p className="font-display mt-1 text-2xl font-semibold text-[#47081e]">
-                      Book Officially on Tickets Ministry
-                    </p>
-                  </div>
+                {/* Unified Tickets Ministry Action Bar seamlessly attached inside the same panel */}
+                {config.ticketsMinistryUrl && (
+                  <div className="mt-6 flex flex-col items-center justify-between gap-4 border-t border-[#9d174d]/15 pt-6 text-center sm:mt-8 sm:flex-row sm:pt-7 sm:text-left">
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-bold tracking-[0.22em] text-[#be185d] uppercase">
+                        Ready to Reserve Your Seats?
+                      </p>
+                      <p className="font-display mt-1 text-2xl font-semibold text-[#47081e] sm:text-[1.75rem]">
+                        Book Officially on Tickets Ministry
+                      </p>
+                    </div>
 
-                  <a
-                    href={config.ticketsMinistryUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="velvet-button inline-flex min-h-[50px] w-full shrink-0 items-center justify-center gap-2 rounded-2xl px-6 py-3.5 text-center text-xs leading-snug font-semibold tracking-wider whitespace-normal text-white uppercase transition active:scale-95 sm:w-auto sm:rounded-full sm:px-8"
-                  >
-                    <Ticket className="h-4 w-4 shrink-0" />
-                    <span className="break-words">
-                      {config.ticketsButtonLabel}
-                    </span>
-                    <ArrowUpRight className="h-4 w-4 shrink-0" />
-                  </a>
-                </div>
-              </RevealSection>
-            )}
+                    <a
+                      href={config.ticketsMinistryUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="velvet-button inline-flex min-h-[50px] w-full shrink-0 items-center justify-center gap-2 rounded-2xl px-6 py-3.5 text-center text-xs leading-snug font-semibold tracking-wider whitespace-normal text-white uppercase transition active:scale-95 sm:w-auto sm:rounded-full sm:px-8"
+                    >
+                      <Ticket className="h-4 w-4 shrink-0" />
+                      <span className="break-words">
+                        {config.ticketsButtonLabel}
+                      </span>
+                      <ArrowUpRight className="h-4 w-4 shrink-0" />
+                    </a>
+                  </div>
+                )}
+              </div>
+            </RevealSection>
           </div>
         </section>
 
