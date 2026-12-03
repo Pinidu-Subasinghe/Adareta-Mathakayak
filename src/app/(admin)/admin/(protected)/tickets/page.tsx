@@ -1,30 +1,26 @@
-import { asc, desc } from "drizzle-orm";
+import { asc } from "drizzle-orm";
 import { getDb } from "@/db";
-import { events, ticketTiers } from "@/db/schema";
+import { ticketPrices } from "@/db/schema";
 import { TicketManagerClient } from "@/components/admin/TicketManagerClient";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminTicketsPage() {
-  const db = getDb();
-  const [allTickets, allEvents] = await Promise.all([
-    db
-      .select()
-      .from(ticketTiers)
-      .orderBy(asc(ticketTiers.displayOrder), asc(ticketTiers.priceLkr)),
-    db.select().from(events).orderBy(desc(events.createdAt)),
-  ]);
+  const allTickets = await getDb()
+    .select()
+    .from(ticketPrices)
+    .orderBy(asc(ticketPrices.displayOrder), asc(ticketPrices.priceLkr));
 
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold text-white">Ticket Tiers</h1>
+        <h1 className="text-2xl font-semibold text-white">Ticket Prices</h1>
         <p className="mt-1 text-sm text-slate-400">
-          Manage ticket categories, LKR pricing, perks, and availability status.
-          Schema is ready for future online payment integration.
+          Add ticket categories and LKR prices. Every card automatically links
+          to your Tickets Ministry event page.
         </p>
       </div>
-      <TicketManagerClient tickets={allTickets} events={allEvents} />
+      <TicketManagerClient tickets={allTickets} />
     </div>
   );
 }

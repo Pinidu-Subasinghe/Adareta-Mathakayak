@@ -76,20 +76,13 @@ async function seedAdmin() {
   }
 
   await db
-    .insert(schema.siteSettings)
+    .insert(schema.concertConfig)
     .values({
       id: "default",
-      concertTitle: "Adareta Mathakayak",
-      tagline: "Live in Concert — An Unforgettable Musical Evening",
-      heroDescription:
-        "Join us for a soulful celebration of timeless melodies, live orchestration, and unforgettable performances crafted to stay in your heart forever.",
     })
     .onConflictDoNothing();
 
-  console.log("Verified default site_settings row.");
-  console.log(
-    "Done! Remember to rotate ADMIN_SEED_PASSWORD or remove it from production .env."
-  );
+  console.log("Verified default concert_config row.");
 }
 
 seedAdmin().catch((err) => {

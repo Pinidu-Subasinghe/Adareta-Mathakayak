@@ -3,14 +3,11 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  Calendar,
   ExternalLink,
   Image as ImageIcon,
-  LayoutDashboard,
+  LayoutTemplate,
   LogOut,
   Mic2,
-  QrCode,
-  Settings,
   ShieldCheck,
   Ticket,
 } from "lucide-react";
@@ -18,13 +15,10 @@ import { authClient } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
-  { href: "/admin", label: "Overview", icon: LayoutDashboard },
-  { href: "/admin/events", label: "Events", icon: Calendar },
+  { href: "/admin", label: "Home Page Sections", icon: LayoutTemplate },
+  { href: "/admin/tickets", label: "Ticket Prices", icon: Ticket },
   { href: "/admin/artists", label: "Artist Lineup", icon: Mic2 },
-  { href: "/admin/tickets", label: "Ticket Tiers", icon: Ticket },
-  { href: "/admin/bookings", label: "Bookings & Gate", icon: QrCode },
-  { href: "/admin/media", label: "Media Gallery", icon: ImageIcon },
-  { href: "/admin/settings", label: "Site Settings", icon: Settings },
+  { href: "/admin/media", label: "Gallery", icon: ImageIcon },
 ];
 
 export function AdminSidebar({
@@ -51,7 +45,7 @@ export function AdminSidebar({
             <ShieldCheck className="h-5 w-5" />
           </span>
           <div>
-            <p className="text-sm font-semibold text-white">Control Panel</p>
+            <p className="text-sm font-semibold text-white">Site Editor</p>
             <p className="text-[11px] text-slate-400">Adareta Mathakayak</p>
           </div>
         </div>
