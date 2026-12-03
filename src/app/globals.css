@@ -26,11 +26,34 @@ body {
   font-family: "Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif;
 }
 
+.font-isi-indee {
+  font-family: var(--font-isi-indee), sans-serif;
+  font-weight: 400;
+  font-feature-settings: normal;
+}
+
 .gold-gradient-text {
   background: linear-gradient(135deg, #f8e5b8 0%, #d9a756 50%, #b88032 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+.sinhala-gold-title {
+  font-family: var(--font-isi-indee), sans-serif;
+  font-weight: 400;
+  background: linear-gradient(
+    180deg,
+    #fff4d2 0%,
+    #f0cc7c 32%,
+    #cf9541 68%,
+    #9e6528 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 26px rgba(217, 167, 86, 0.34))
+    drop-shadow(0 2px 3px rgba(0, 0, 0, 0.75));
 }
 
 .glass-panel {

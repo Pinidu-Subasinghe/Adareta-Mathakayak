@@ -15,6 +15,10 @@ import {
   Ticket,
 } from "lucide-react";
 import { CountdownTimer } from "@/components/public/CountdownTimer";
+import {
+  ADARETA_MATHAKAYAK_ISI,
+  isDefaultConcertTitle,
+} from "@/lib/isi-indee";
 import { getPublicHomeData } from "@/lib/public-data";
 import { formatLkr } from "@/lib/utils";
 
@@ -65,6 +69,7 @@ export default async function HomePage() {
 
   const primaryTicketsUrl = config.ticketsMinistryUrl || "#tickets";
   const isExternalTicketsUrl = Boolean(config.ticketsMinistryUrl);
+  const useSinhalaIsiTitle = isDefaultConcertTitle(config.concertTitle);
 
   const whatsappHref = config.whatsappNumber
     ? `https://wa.me/${config.whatsappNumber.replace(/[^\d]/g, "")}?text=${encodeURIComponent(
@@ -92,12 +97,29 @@ export default async function HomePage() {
               <Music2 className="h-4 w-4" />
             </span>
             <div>
-              <span className="font-display block text-xl font-semibold tracking-wide text-[#f8e5b8]">
-                {config.concertTitle}
-              </span>
-              <span className="block text-[10px] tracking-[0.25em] text-[#a69ea9] uppercase">
-                Live in Concert
-              </span>
+              {useSinhalaIsiTitle ? (
+                <>
+                  <span className="sr-only">{config.concertTitle}</span>
+                  <span
+                    aria-hidden="true"
+                    className="sinhala-gold-title block py-0.5 text-2xl leading-none"
+                  >
+                    {ADARETA_MATHAKAYAK_ISI}
+                  </span>
+                  <span className="mt-0.5 block text-[9px] tracking-[0.26em] text-[#a69ea9] uppercase">
+                    Adareta Mathakayak · Live
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span className="font-display block text-xl font-semibold tracking-wide text-[#f8e5b8]">
+                    {config.concertTitle}
+                  </span>
+                  <span className="block text-[10px] tracking-[0.25em] text-[#a69ea9] uppercase">
+                    Live in Concert
+                  </span>
+                </>
+              )}
             </div>
           </a>
 
@@ -152,9 +174,28 @@ export default async function HomePage() {
               {config.badgeText}
             </div>
 
-            <h1 className="font-display gold-gradient-text mx-auto max-w-4xl text-5xl leading-[1.05] font-semibold tracking-tight sm:text-6xl md:text-7xl lg:text-8xl">
-              {config.concertTitle}
-            </h1>
+            {useSinhalaIsiTitle ? (
+              <div className="mx-auto max-w-5xl">
+                <h1 className="mx-auto">
+                  <span className="sr-only">
+                    {config.concertTitle} — ආදරේට මතකයක්
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="sinhala-gold-title block px-2 py-3 text-6xl leading-[1.28] sm:text-7xl md:text-8xl lg:text-[6.5rem]"
+                  >
+                    {ADARETA_MATHAKAYAK_ISI}
+                  </span>
+                </h1>
+                <p className="mt-1 text-xs font-semibold tracking-[0.38em] text-[#d9a756]/90 uppercase sm:text-sm">
+                  Adareta Mathakayak
+                </p>
+              </div>
+            ) : (
+              <h1 className="font-display gold-gradient-text mx-auto max-w-4xl text-5xl leading-[1.05] font-semibold tracking-tight sm:text-6xl md:text-7xl lg:text-8xl">
+                {config.concertTitle}
+              </h1>
+            )}
 
             <p className="mx-auto mt-5 max-w-2xl text-lg font-medium text-[#e4d9e8] md:text-xl">
               {config.tagline}
@@ -649,9 +690,21 @@ export default async function HomePage() {
       >
         <div className="mx-auto flex max-w-6xl flex-col justify-between gap-10 md:flex-row">
           <div className="max-w-md">
-            <h3 className="font-display text-3xl font-semibold text-[#f8e5b8]">
-              {config.concertTitle}
-            </h3>
+            {useSinhalaIsiTitle ? (
+              <h3 className="py-1">
+                <span className="sr-only">{config.concertTitle}</span>
+                <span
+                  aria-hidden="true"
+                  className="sinhala-gold-title block py-1 text-4xl leading-[1.2]"
+                >
+                  {ADARETA_MATHAKAYAK_ISI}
+                </span>
+              </h3>
+            ) : (
+              <h3 className="font-display text-3xl font-semibold text-[#f8e5b8]">
+                {config.concertTitle}
+              </h3>
+            )}
             <p className="mt-2 text-sm text-[#a69ea9]">{config.tagline}</p>
             {whatsappHref && (
               <a
