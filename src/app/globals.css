@@ -1,23 +1,22 @@
 @import "tailwindcss";
 
 :root {
-  --bg-obsidian: #08070b;
-  --bg-surface: #121018;
-  --accent-gold: #d9a756;
-  --accent-gold-soft: #f0cf90;
-  --accent-rose: #9f2c48;
-  --text-ivory: #f6f1e9;
-  --text-muted: #a69ea9;
+  --pearl-white: #fff9fb;
+  --blush-soft: #fdf0f5;
+  --rose-pink: #ec4899;
+  --velvet-deep: #6b1031;
+  --velvet-wine: #4b0920;
+  --velvet-rich: #8c1941;
+  --gold-light: #f2cf7e;
+  --gold-mid: #c58a36;
+  --gold-dark: #8c531c;
 }
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
 }
 
 body {
-  background-color: var(--bg-obsidian);
-  color: var(--text-ivory);
   font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
 }
@@ -32,36 +31,111 @@ body {
   font-feature-settings: normal;
 }
 
-.gold-gradient-text {
-  background: linear-gradient(135deg, #f8e5b8 0%, #d9a756 50%, #b88032 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
+/* Rich 3D Metallic Gold Title tuned for Pearl White & Blush Backgrounds */
 .sinhala-gold-title {
   font-family: var(--font-isi-indee), sans-serif;
   font-weight: 400;
   background: linear-gradient(
     180deg,
-    #fff4d2 0%,
-    #f0cc7c 32%,
-    #cf9541 68%,
-    #9e6528 100%
+    #e8bf68 0%,
+    #c68934 38%,
+    #975a1e 72%,
+    #d49b46 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 6px 26px rgba(217, 167, 86, 0.34))
-    drop-shadow(0 2px 3px rgba(0, 0, 0, 0.75));
+  filter: drop-shadow(0 4px 14px rgba(180, 110, 45, 0.28))
+    drop-shadow(0 1px 1px rgba(107, 16, 49, 0.2));
 }
 
-.glass-panel {
+/* Luminous Gold Title tuned for Deep Velvet Banners & Footer */
+.sinhala-gold-title-velvet {
+  font-family: var(--font-isi-indee), sans-serif;
+  font-weight: 400;
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.05) 0%,
-    rgba(255, 255, 255, 0.02) 100%
+    #fff4d4 0%,
+    #f2cd7a 40%,
+    #cf9440 78%,
+    #f7dda0 100%
   );
-  border: 1px solid rgba(217, 167, 86, 0.18);
-  backdrop-filter: blur(14px);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 18px rgba(242, 205, 122, 0.35));
+}
+
+.velvet-gradient {
+  background: linear-gradient(135deg, #560b26 0%, #7d153b 48%, #47081e 100%);
+}
+
+.velvet-button {
+  background: linear-gradient(135deg, #8b1840 0%, #68102f 55%, #4f0a22 100%);
+  box-shadow:
+    0 12px 28px -8px rgba(107, 16, 49, 0.45),
+    inset 0 1px 0 rgba(255, 228, 240, 0.25);
+}
+
+.velvet-button:hover {
+  background: linear-gradient(135deg, #a11e4c 0%, #7c1438 55%, #5e0d29 100%);
+  box-shadow:
+    0 16px 34px -8px rgba(139, 24, 64, 0.55),
+    inset 0 1px 0 rgba(255, 235, 245, 0.35);
+}
+
+.rose-glass-card {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(255, 244, 248, 0.84) 100%
+  );
+  border: 1px solid rgba(157, 23, 77, 0.13);
+  box-shadow:
+    0 16px 40px -20px rgba(107, 16, 49, 0.18),
+    0 2px 6px rgba(157, 23, 77, 0.04);
+  backdrop-filter: blur(16px);
+}
+
+.velvet-glass-card {
+  background: linear-gradient(
+    160deg,
+    rgba(125, 21, 59, 0.92) 0%,
+    rgba(75, 9, 32, 0.96) 100%
+  );
+  border: 1px solid rgba(244, 194, 215, 0.26);
+  box-shadow:
+    0 22px 48px -18px rgba(75, 9, 32, 0.55),
+    inset 0 1px 0 rgba(255, 226, 238, 0.18);
+  backdrop-filter: blur(18px);
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-14px) scale(1.03);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 8s ease-in-out infinite;
+}
+
+@keyframes pulseSoft {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+.animate-pulse-soft {
+  animation: pulseSoft 2.4s ease-in-out infinite;
 }

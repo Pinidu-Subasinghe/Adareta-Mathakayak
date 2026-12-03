@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Heart } from "lucide-react";
 
 interface TimeLeft {
   days: number;
@@ -52,12 +53,12 @@ export function CountdownTimer({ targetIso }: { targetIso: string }) {
         {["Days", "Hours", "Minutes", "Seconds"].map((label) => (
           <div
             key={label}
-            className="glass-panel rounded-2xl px-3 py-5 text-center sm:px-6 sm:py-6"
+            className="rounded-3xl border border-white/20 bg-white/10 px-3 py-5 text-center backdrop-blur-md sm:px-6 sm:py-7"
           >
-            <span className="font-display block text-3xl font-semibold text-[#f8e5b8] sm:text-5xl">
+            <span className="font-display block text-3xl font-semibold text-[#fff5e1] sm:text-5xl">
               --
             </span>
-            <span className="mt-1 block text-[10px] tracking-[0.2em] text-[#a69ea9] uppercase sm:text-xs">
+            <span className="mt-1.5 block text-[10px] tracking-[0.22em] text-[#f9c6da] uppercase sm:text-xs">
               {label}
             </span>
           </div>
@@ -68,12 +69,13 @@ export function CountdownTimer({ targetIso }: { targetIso: string }) {
 
   if (timeLeft.isLive) {
     return (
-      <div className="glass-panel rounded-2xl px-6 py-6 text-center">
-        <p className="font-display text-3xl font-semibold text-[#f8e5b8]">
-          The Concert Is Live!
+      <div className="rounded-3xl border border-[#f9a8d4]/35 bg-white/10 px-6 py-8 text-center backdrop-blur-md">
+        <Heart className="animate-pulse-soft mx-auto h-7 w-7 fill-[#f9a8d4] text-[#f9a8d4]" />
+        <p className="font-display mt-2 text-3xl font-semibold text-[#fff5e1]">
+          The Concert Is Live Tonight!
         </p>
-        <p className="mt-1 text-sm text-[#d2c8d5]">
-          See you at the venue for an unforgettable evening.
+        <p className="mt-1 text-sm text-[#fbd5e5]">
+          See you at the venue for an unforgettable romantic musical evening.
         </p>
       </div>
     );
@@ -91,12 +93,16 @@ export function CountdownTimer({ targetIso }: { targetIso: string }) {
       {units.map((u) => (
         <div
           key={u.label}
-          className="glass-panel rounded-2xl px-3 py-5 text-center sm:px-6 sm:py-6"
+          className="group relative overflow-hidden rounded-3xl border border-[#f9c6da]/25 bg-white/10 px-3 py-5 text-center shadow-lg shadow-[#2a0411]/25 backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-[#f9c6da]/50 hover:bg-white/15 sm:px-6 sm:py-7"
         >
-          <span className="font-display block text-3xl font-semibold tabular-nums text-[#f8e5b8] sm:text-5xl">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-10 left-1/2 h-20 w-24 -translate-x-1/2 rounded-full bg-[#f9a8d4]/25 blur-2xl transition group-hover:bg-[#f9a8d4]/40"
+          />
+          <span className="font-display relative block text-3xl font-semibold tabular-nums text-[#fff6e5] sm:text-5xl md:text-6xl">
             {u.value}
           </span>
-          <span className="mt-1 block text-[10px] tracking-[0.2em] text-[#a69ea9] uppercase sm:text-xs">
+          <span className="relative mt-1.5 block text-[10px] font-medium tracking-[0.22em] text-[#f9c6da] uppercase sm:text-xs">
             {u.label}
           </span>
         </div>
