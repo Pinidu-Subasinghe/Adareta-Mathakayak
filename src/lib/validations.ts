@@ -35,6 +35,23 @@ const optionalText = (maxLen: number) =>
       message: `Must be ${maxLen} characters or less`,
     });
 
+const contactPersonSchema = z.object({
+  name: z
+    .string()
+    .transform(sanitizeText)
+    .pipe(z.string().min(1, "Contact name is required").max(80)),
+  phone: z
+    .string()
+    .transform(sanitizeText)
+    .pipe(
+      z
+        .string()
+        .min(7, "Contact phone number is too short")
+        .max(25, "Contact phone number is too long")
+        .regex(/^[+\d\s\-()]+$/, "Invalid phone number format")
+    ),
+});
+
 export const concertConfigSchema = z.object({
   // Hero
   badgeText: z.string().transform(sanitizeText).pipe(z.string().min(2).max(80)),
@@ -87,6 +104,7 @@ export const concertConfigSchema = z.object({
       "Invalid email address"
     ),
   contactPhone: optionalText(30),
+  contactNumbers: z.array(contactPersonSchema).max(10).default([]),
   whatsappNumber: z
     .string()
     .trim()

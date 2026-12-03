@@ -1,18 +1,20 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import {
   AlertCircle,
   CalendarClock,
   CheckCircle2,
   MapPin,
+  Minus,
   Phone,
+  Plus,
   Save,
   Sparkles,
   Ticket,
 } from "lucide-react";
 import { saveConcertConfigAction, type ActionState } from "@/app/actions/admin";
-import type { ConcertConfigRecord } from "@/db/schema";
+import type { ConcertConfigRecord, ContactPerson } from "@/db/schema";
 import { CloudinaryUploadField } from "./CloudinaryUploadField";
 
 const initialState: ActionState = { ok: false, message: "" };
@@ -46,6 +48,35 @@ export function PageSectionsFormClient({
     saveConcertConfigAction,
     initialState
   );
+
+  const [contacts, setContacts] = useState<ContactPerson[]>(() => {
+    if (Array.isArray(config.contactNumbers) && config.contactNumbers.length > 0) {
+      return config.contactNumbers;
+    }
+    if (config.contactPhone) {
+      return [{ name: "", phone: config.contactPhone }];
+    }
+    return [];
+  });
+
+  function addContactRow() {
+    if (contacts.length >= 10) return;
+    setContacts((prev) => [...prev, { name: "", phone: "" }]);
+  }
+
+  function updateContactRow(
+    index: number,
+    field: "name" | "phone",
+    value: string
+  ) {
+    setContacts((prev) =>
+      prev.map((item, i) => (i === index ? { ...item, [field]: value } : item))
+    );
+  }
+
+  function removeContactRow(index: number) {
+    setContacts((prev) => prev.filter((_, i) => i !== index));
+  }
 
   return (
     <form action={formAction} className="space-y-6 pb-8">
@@ -359,23 +390,13 @@ export function PageSectionsFormClient({
           </div>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label className={LABEL_CLS}>Contact Email</label>
             <input
               type="email"
               name="contactEmail"
               defaultValue={config.contactEmail ?? ""}
-              className={INPUT_CLS}
-            />
-          </div>
-
-          <div>
-            <label className={LABEL_CLS}>Contact Phone</label>
-            <input
-              name="contactPhone"
-              defaultValue={config.contactPhone ?? ""}
-              placeholder="+94 77 123 4567"
               className={INPUT_CLS}
             />
           </div>
@@ -389,6 +410,83 @@ export function PageSectionsFormClient({
               className={INPUT_CLS}
             />
           </div>
+        </div>
+
+        {/* Multiple Named Contact Numbers */}
+        <div className="space-y-3 rounded-2xl border border-[#e7dae0] bg-[#fcf8fa] p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p className="text-sm font-semibold text-[#351120]">
+                Contact Numbers (Name &amp; Phone)
+              </p>
+              <p className="text-xs text-[#7c5566]">
+                Add one or more organizer phone numbers with names. Click{" "}
+                <strong>-</strong> to remove a number.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={addContactRow}
+              disabled={contacts.length >= 10}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#8b1840]/25 bg-white px-3.5 py-2 text-xs font-semibold text-[#7c1438] shadow-xs transition hover:bg-[#fdf0f5] disabled:opacity-50"
+            >
+              <Plus className="h-3.5 w-3.5 shrink-0" />
+              Add Contact
+            </button>
+          </div>
+
+          <input
+            type="hidden"
+            name="contactNumbersJson"
+            value={JSON.stringify(contacts)}
+          />
+
+          {contacts.length === 0 ? (
+            <p className="rounded-xl border border-dashed border-[#dcc9d2] bg-white px-4 py-3 text-xs text-[#8a6172]">
+              No contact numbers added yet. Click &ldquo;+ Add Contact&rdquo; to
+              add a name and phone number.
+            </p>
+          ) : (
+            <div className="space-y-2.5">
+              {contacts.map((contact, idx) => (
+                <div
+                  key={idx}
+                  className="flex flex-col gap-2 rounded-xl border border-[#e7dae0] bg-white p-2.5 sm:flex-row sm:items-center"
+                >
+                  <button
+                    type="button"
+                    onClick={() => removeContactRow(idx)}
+                    aria-label={`Remove contact ${contact.name || idx + 1}`}
+                    title="Remove this contact"
+                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center self-start rounded-xl border border-rose-200 bg-rose-50 text-rose-700 transition hover:bg-rose-100 sm:self-auto"
+                  >
+                    <Minus className="h-4 w-4" />
+                  </button>
+
+                  <input
+                    type="text"
+                    value={contact.name}
+                    onChange={(e) =>
+                      updateContactRow(idx, "name", e.target.value)
+                    }
+                    placeholder="Contact Name (e.g. Kasun — Tickets)"
+                    className={INPUT_CLS}
+                  />
+
+                  <input
+                    type="tel"
+                    value={contact.phone}
+                    onChange={(e) =>
+                      updateContactRow(idx, "phone", e.target.value)
+                    }
+                    placeholder="Phone (e.g. +94 77 123 4567)"
+                    className={INPUT_CLS}
+                  />
+                </div>
+              ))}
+            </div>
+          )}
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">

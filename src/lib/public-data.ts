@@ -44,6 +44,7 @@ export const DEFAULT_CONCERT_CONFIG: ConcertConfigRecord = {
   teaserVideoEmbedUrl: null,
   contactEmail: "info@adaretamathakayak.lk",
   contactPhone: "+94 77 000 0000",
+  contactNumbers: [{ name: "Event Coordinator", phone: "+94 77 000 0000" }],
   whatsappNumber: "+94770000000",
   instagramUrl: null,
   facebookUrl: null,

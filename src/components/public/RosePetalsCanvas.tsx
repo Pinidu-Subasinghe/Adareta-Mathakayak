@@ -146,7 +146,7 @@ export function RosePetalsCanvas() {
 
     const getTargetCount = () => {
       if (width < 768) return prefersReduced ? 8 : 12;
-      return prefersReduced ? 10 : 25;
+      return prefersReduced ? 10 : 15;
     };
 
     const syncPetalCount = () => {

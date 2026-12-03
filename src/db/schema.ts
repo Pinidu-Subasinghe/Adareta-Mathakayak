@@ -98,6 +98,11 @@ export const verification = pgTable(
 // 2. Single-Page Concert Website Content (100% Editable via Admin Panel)
 // ============================================================================
 
+export interface ContactPerson {
+  name: string;
+  phone: string;
+}
+
 export const concertConfig = pgTable("concert_config", {
   id: text("id").primaryKey().default("default"),
 
@@ -147,6 +152,10 @@ export const concertConfig = pgTable("concert_config", {
   // Contact & Social Links
   contactEmail: text("contact_email"),
   contactPhone: text("contact_phone"),
+  contactNumbers: jsonb("contact_numbers")
+    .$type<ContactPerson[]>()
+    .notNull()
+    .default([]),
   whatsappNumber: text("whatsapp_number"),
   instagramUrl: text("instagram_url"),
   facebookUrl: text("facebook_url"),

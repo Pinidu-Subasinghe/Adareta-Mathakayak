@@ -732,12 +732,33 @@ export default async function HomePage() {
                 <span>{config.contactEmail}</span>
               </p>
             )}
-            {config.contactPhone && (
-              <p className="flex items-center gap-2 break-words">
+            {config.contactNumbers && config.contactNumbers.length > 0 ? (
+              <div className="space-y-2">
+                {config.contactNumbers.map((person, idx) => (
+                  <a
+                    key={idx}
+                    href={`tel:${person.phone.replace(/[^\d+]/g, "")}`}
+                    className="flex flex-wrap items-center gap-x-2 gap-y-0.5 transition hover:text-white"
+                  >
+                    <Phone className="h-4 w-4 shrink-0 text-[#f9a8d4]" />
+                    <span className="font-semibold text-[#fff5e1]">
+                      {person.name}:
+                    </span>
+                    <span className="break-words text-[#fde8f0]">
+                      {person.phone}
+                    </span>
+                  </a>
+                ))}
+              </div>
+            ) : config.contactPhone ? (
+              <a
+                href={`tel:${config.contactPhone.replace(/[^\d+]/g, "")}`}
+                className="flex items-center gap-2 break-words transition hover:text-white"
+              >
                 <Phone className="h-4 w-4 shrink-0 text-[#f9a8d4]" />
                 <span>{config.contactPhone}</span>
-              </p>
-            )}
+              </a>
+            ) : null}
             <div className="flex flex-wrap gap-4 pt-2 text-xs font-medium text-[#f9c6da]">
               {config.instagramUrl && (
                 <a

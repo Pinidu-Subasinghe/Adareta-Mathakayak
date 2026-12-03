@@ -57,6 +57,25 @@ export async function saveConcertConfigAction(
     const admin = await requireAdminAction();
     enforceAdminRateLimit(admin.id);
 
+    let rawContactNumbers: unknown = [];
+    const contactNumbersRaw = formData.get("contactNumbersJson");
+    if (typeof contactNumbersRaw === "string" && contactNumbersRaw.trim()) {
+      try {
+        const parsedJson = JSON.parse(contactNumbersRaw);
+        if (Array.isArray(parsedJson)) {
+          rawContactNumbers = parsedJson.filter(
+            (item) =>
+              item &&
+              typeof item === "object" &&
+              (String((item as { name?: unknown }).name ?? "").trim() !== "" ||
+                String((item as { phone?: unknown }).phone ?? "").trim() !== "")
+          );
+        }
+      } catch {
+        return { ok: false, message: "Invalid contact numbers payload." };
+      }
+    }
+
     const parsed = concertConfigSchema.safeParse({
       badgeText: formData.get("badgeText"),
       concertTitle: formData.get("concertTitle"),
@@ -80,7 +99,13 @@ export async function saveConcertConfigAction(
       teaserVideoEmbedUrl: formData.get("teaserVideoEmbedUrl") || undefined,
 
       contactEmail: formData.get("contactEmail") || undefined,
-      contactPhone: formData.get("contactPhone") || undefined,
+      contactPhone:
+        Array.isArray(rawContactNumbers) && rawContactNumbers[0]
+          ? String(
+              (rawContactNumbers[0] as { phone?: unknown }).phone ?? ""
+            ) || undefined
+          : undefined,
+      contactNumbers: rawContactNumbers,
       whatsappNumber: formData.get("whatsappNumber") || undefined,
       instagramUrl: formData.get("instagramUrl") || undefined,
       facebookUrl: formData.get("facebookUrl") || undefined,
