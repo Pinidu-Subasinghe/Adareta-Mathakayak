@@ -8,7 +8,7 @@ const cspDirectives = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://res.cloudinary.com https://i.ytimg.com https://img.youtube.com",
   "font-src 'self' data:",
-  "connect-src 'self' https://api.cloudinary.com",
+  `connect-src 'self' https://api.cloudinary.com${isProd ? "" : " ws: wss:"}`,
   "frame-src https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com",
   "media-src 'self' https://res.cloudinary.com",
   "object-src 'none'",
@@ -23,10 +23,22 @@ const securityHeaders = [
     key: "Content-Security-Policy",
     value: cspDirectives,
   },
-  {
-    key: "Strict-Transport-Security",
-    value: "max-age=63072000; includeSubDomains; preload",
-  },
+  ...(isProd
+    ? [
+        {
+          key: "Strict-Transport-Security",
+          value: "max-age=63072000; includeSubDomains; preload",
+        },
+        {
+          key: "Cross-Origin-Opener-Policy",
+          value: "same-origin",
+        },
+        {
+          key: "Cross-Origin-Resource-Policy",
+          value: "same-origin",
+        },
+      ]
+    : []),
   {
     key: "X-Frame-Options",
     value: "DENY",
@@ -48,19 +60,20 @@ const securityHeaders = [
     value:
       "camera=(), microphone=(), geolocation=(), interest-cohort=(), payment=(), usb=()",
   },
-  {
-    key: "Cross-Origin-Opener-Policy",
-    value: "same-origin",
-  },
-  {
-    key: "Cross-Origin-Resource-Policy",
-    value: "same-origin",
-  },
 ];
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  // Allow testing from phones on local Wi-Fi during `next dev` (ignored in production builds)
+  allowedDevOrigins: [
+    "192.168.1.236",
+    "192.168.*.*",
+    "10.*.*.*",
+    "172.16.*.*",
+    "localhost",
+    "127.0.0.1",
+  ],
   turbopack: {
     root: process.cwd(),
   },

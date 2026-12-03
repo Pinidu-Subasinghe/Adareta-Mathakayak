@@ -39,11 +39,13 @@ function createPetal(
     y?: number;
     isBurst?: boolean;
     startAnywhereY?: boolean;
+    isMobile?: boolean;
   }
 ): Petal {
   const palette =
     PETAL_PALETTES[Math.floor(Math.random() * PETAL_PALETTES.length)]!;
   const isBurst = options?.isBurst ?? false;
+  const isMobile = options?.isMobile ?? width < 768;
   const angle = Math.random() * Math.PI * 2;
   const burstSpeed = isBurst ? 1.8 + Math.random() * 3.4 : 0;
 
@@ -54,19 +56,29 @@ function createPetal(
       (options?.startAnywhereY
         ? Math.random() * height
         : -20 - Math.random() * 140),
-    vx: isBurst ? Math.cos(angle) * burstSpeed : (Math.random() - 0.5) * 0.45,
+    vx: isBurst ? Math.cos(angle) * burstSpeed : (Math.random() - 0.5) * 0.4,
     vy: isBurst
       ? Math.sin(angle) * burstSpeed - 1.4
-      : 0.65 + Math.random() * 1.15,
-    size: isBurst ? 8 + Math.random() * 9 : 10 + Math.random() * 13,
+      : isMobile
+        ? 0.5 + Math.random() * 0.85
+        : 0.65 + Math.random() * 1.15,
+    size: isBurst
+      ? 8 + Math.random() * 9
+      : isMobile
+        ? 7 + Math.random() * 6
+        : 10 + Math.random() * 12,
     rotation: Math.random() * Math.PI * 2,
-    rotSpeed: (Math.random() - 0.5) * 0.028,
+    rotSpeed: (Math.random() - 0.5) * 0.025,
     flip: Math.random() * Math.PI * 2,
-    flipSpeed: 0.018 + Math.random() * 0.032,
+    flipSpeed: 0.016 + Math.random() * 0.028,
     swayPhase: Math.random() * Math.PI * 2,
-    swaySpeed: 0.012 + Math.random() * 0.02,
-    swayAmp: 0.35 + Math.random() * 0.85,
-    opacity: isBurst ? 0.95 : 0.52 + Math.random() * 0.38,
+    swaySpeed: 0.012 + Math.random() * 0.018,
+    swayAmp: isMobile ? 0.25 + Math.random() * 0.55 : 0.35 + Math.random() * 0.8,
+    opacity: isBurst
+      ? 0.92
+      : isMobile
+        ? 0.36 + Math.random() * 0.28
+        : 0.5 + Math.random() * 0.36,
     colorStart: palette[0],
     colorEnd: palette[1],
     isBurst,
@@ -120,7 +132,6 @@ export function RosePetalsCanvas() {
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (prefersReduced) return;
 
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -130,52 +141,83 @@ export function RosePetalsCanvas() {
     let animationId = 0;
     let width = window.innerWidth;
     let height = window.innerHeight;
+    let isDesktopPointer =
+      window.matchMedia("(pointer: fine)").matches && width >= 768;
+
+    const getTargetCount = () => {
+      if (width < 768) return prefersReduced ? 6 : 9;
+      return prefersReduced ? 12 : 30;
+    };
+
+    const syncPetalCount = () => {
+      const target = getTargetCount();
+      const isMobile = width < 768;
+      const ambient = petalsRef.current.filter((p) => !p.isBurst);
+      const bursts = isDesktopPointer
+        ? petalsRef.current.filter((p) => p.isBurst)
+        : [];
+
+      if (ambient.length < target) {
+        for (let i = ambient.length; i < target; i++) {
+          ambient.push(
+            createPetal(width, height, { startAnywhereY: true, isMobile })
+          );
+        }
+      } else if (ambient.length > target) {
+        ambient.length = target;
+      }
+
+      petalsRef.current = [...ambient, ...bursts];
+    };
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = window.innerWidth;
       height = window.innerHeight;
+      isDesktopPointer =
+        window.matchMedia("(pointer: fine)").matches && width >= 768;
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      syncPetalCount();
     };
 
     resize();
     window.addEventListener("resize", resize);
 
-    const baseCount = width < 640 ? 20 : 34;
-    if (petalsRef.current.length === 0) {
-      petalsRef.current = Array.from({ length: baseCount }, () =>
-        createPetal(width, height, { startAnywhereY: true })
-      );
-    }
-
     const onPointerMove = (e: PointerEvent) => {
+      if (!isDesktopPointer || e.pointerType !== "mouse") return;
       mouseRef.current.vx = (e.clientX - mouseRef.current.x) * 0.12;
       mouseRef.current.vy = (e.clientY - mouseRef.current.y) * 0.12;
       mouseRef.current.x = e.clientX;
       mouseRef.current.y = e.clientY;
     };
 
+    // Click petal spray enabled ONLY on laptop/desktop mouse — disabled on phone/touch
     const onClick = (e: MouseEvent) => {
+      if (!isDesktopPointer) return;
       for (let i = 0; i < 7; i++) {
         petalsRef.current.push(
           createPetal(width, height, {
             x: e.clientX,
             y: e.clientY,
             isBurst: true,
+            isMobile: false,
           })
         );
       }
-      if (petalsRef.current.length > 130) {
-        petalsRef.current.splice(baseCount, petalsRef.current.length - 130);
+      const target = getTargetCount();
+      if (petalsRef.current.length > 110) {
+        petalsRef.current.splice(target, petalsRef.current.length - 110);
       }
     };
 
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("click", onClick);
+
+    const speedFactor = prefersReduced ? 0.45 : 1;
 
     const tick = () => {
       ctx.clearRect(0, 0, width, height);
@@ -183,17 +225,20 @@ export function RosePetalsCanvas() {
       const list = petalsRef.current;
       for (let i = list.length - 1; i >= 0; i--) {
         const p = list[i]!;
-        p.swayPhase += p.swaySpeed;
-        p.rotation += p.rotSpeed;
-        p.flip += p.flipSpeed;
+        p.swayPhase += p.swaySpeed * speedFactor;
+        p.rotation += p.rotSpeed * speedFactor;
+        p.flip += p.flipSpeed * speedFactor;
 
-        const dx = p.x - mouseRef.current.x;
-        const dy = p.y - mouseRef.current.y;
-        const distSq = dx * dx + dy * dy;
-        if (distSq < 15000 && distSq > 1) {
-          const force = (1 - Math.sqrt(distSq) / 122) * 0.55;
-          p.vx += (dx / Math.sqrt(distSq)) * force + mouseRef.current.vx * 0.04;
-          p.vy += (dy / Math.sqrt(distSq)) * force * 0.6;
+        if (isDesktopPointer) {
+          const dx = p.x - mouseRef.current.x;
+          const dy = p.y - mouseRef.current.y;
+          const distSq = dx * dx + dy * dy;
+          if (distSq < 15000 && distSq > 1) {
+            const force = (1 - Math.sqrt(distSq) / 122) * 0.55;
+            p.vx +=
+              (dx / Math.sqrt(distSq)) * force + mouseRef.current.vx * 0.04;
+            p.vy += (dy / Math.sqrt(distSq)) * force * 0.6;
+          }
         }
 
         if (p.isBurst) {
@@ -202,11 +247,11 @@ export function RosePetalsCanvas() {
           p.life -= 0.0065;
         } else {
           p.vx *= 0.96;
-          p.vy = Math.min(2.2, Math.max(0.55, p.vy * 0.99 + 0.01));
+          p.vy = Math.min(2.0, Math.max(0.45, p.vy * 0.99 + 0.01));
         }
 
-        p.x += p.vx + Math.sin(p.swayPhase) * p.swayAmp;
-        p.y += p.vy;
+        p.x += (p.vx + Math.sin(p.swayPhase) * p.swayAmp) * speedFactor;
+        p.y += p.vy * speedFactor;
 
         drawRosePetal(ctx, p);
 

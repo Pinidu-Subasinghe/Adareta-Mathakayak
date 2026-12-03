@@ -114,7 +114,7 @@ export function CloudinaryUploadField({
           <input type="hidden" name={publicIdFieldName} value={publicId} />
         )}
 
-        <label className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#d9a756]/40 bg-[#d9a756]/10 px-4 py-2 text-xs font-semibold text-[#f0cf90] transition hover:bg-[#d9a756]/20">
+        <label className="inline-flex min-h-[40px] w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#d9a756]/40 bg-[#d9a756]/10 px-4 py-2 text-center text-xs font-semibold whitespace-nowrap text-[#f0cf90] transition hover:bg-[#d9a756]/20 sm:w-auto">
           {uploading ? (
             <Loader2 className="h-4 w-4 animate-spin" />
           ) : (

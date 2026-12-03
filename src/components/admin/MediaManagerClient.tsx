@@ -37,28 +37,30 @@ export function MediaManagerClient({ media }: { media: MediaItemRecord[] }) {
           <h2 className="text-base font-semibold text-white">
             Add Photo or Video
           </h2>
-          <div className="inline-flex rounded-xl border border-slate-700 bg-slate-950 p-1 text-xs">
+          <div className="grid w-full grid-cols-2 rounded-xl border border-slate-700 bg-slate-950 p-1 text-xs sm:inline-flex sm:w-auto">
             <button
               type="button"
               onClick={() => setMediaType("image")}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-medium transition ${
+              className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-center font-medium transition ${
                 mediaType === "image"
                   ? "bg-[#d9a756] text-[#08070b]"
                   : "text-slate-400 hover:text-white"
               }`}
             >
-              <ImageIcon className="h-3.5 w-3.5" /> Photo (Cloudinary)
+              <ImageIcon className="h-3.5 w-3.5 shrink-0" />
+              <span>Photo</span>
             </button>
             <button
               type="button"
               onClick={() => setMediaType("video")}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-medium transition ${
+              className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-center font-medium transition ${
                 mediaType === "video"
                   ? "bg-[#d9a756] text-[#08070b]"
                   : "text-slate-400 hover:text-white"
               }`}
             >
-              <Film className="h-3.5 w-3.5" /> Video (YouTube / Vimeo)
+              <Film className="h-3.5 w-3.5 shrink-0" />
+              <span>Video</span>
             </button>
           </div>
         </div>
@@ -143,10 +145,10 @@ export function MediaManagerClient({ media }: { media: MediaItemRecord[] }) {
         <button
           type="submit"
           disabled={isPending}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#d9a756] px-5 py-2.5 text-xs font-semibold text-[#08070b] transition hover:brightness-110 disabled:opacity-60"
+          className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl bg-[#d9a756] px-5 py-2.5 text-center text-xs font-semibold text-[#08070b] transition hover:brightness-110 disabled:opacity-60 sm:w-auto"
         >
-          <Plus className="h-4 w-4" />
-          {isPending ? "Adding..." : "Add to Gallery"}
+          <Plus className="h-4 w-4 shrink-0" />
+          <span>{isPending ? "Adding..." : "Add to Gallery"}</span>
         </button>
       </form>
 

@@ -116,18 +116,20 @@ export function GalleryShowcase({ items }: { items: MediaItemRecord[] }) {
               />
             </div>
 
-            <div className="flex items-center justify-between gap-4 bg-[#fff8fb] px-6 py-4">
-              <div>
-                <p className="font-semibold text-[#4b0920]">
+            <div className="flex flex-col items-start justify-between gap-3 bg-[#fff8fb] px-4 py-4 sm:flex-row sm:items-center sm:px-6">
+              <div className="min-w-0">
+                <p className="break-words font-semibold text-[#4b0920]">
                   {activePhoto.title}
                 </p>
                 {activePhoto.caption && (
-                  <p className="text-xs text-[#7c485c]">{activePhoto.caption}</p>
+                  <p className="break-words text-xs text-[#7c485c]">
+                    {activePhoto.caption}
+                  </p>
                 )}
               </div>
 
               {imageItems.length > 1 && (
-                <div className="flex items-center gap-2">
+                <div className="flex shrink-0 items-center gap-2 self-end sm:self-auto">
                   <button
                     type="button"
                     aria-label="Previous photo"

@@ -162,10 +162,10 @@ export function TicketManagerClient({
         <button
           type="submit"
           disabled={isPending}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#d9a756] px-5 py-2.5 text-xs font-semibold text-[#08070b] transition hover:brightness-110 disabled:opacity-60"
+          className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl bg-[#d9a756] px-5 py-2.5 text-center text-xs font-semibold text-[#08070b] transition hover:brightness-110 disabled:opacity-60 sm:w-auto"
         >
-          <Plus className="h-4 w-4" />
-          {isPending ? "Saving..." : "Add Ticket Price"}
+          <Plus className="h-4 w-4 shrink-0" />
+          <span>{isPending ? "Saving..." : "Add Ticket Price"}</span>
         </button>
       </form>
 

@@ -392,20 +392,20 @@ export function PageSectionsFormClient({
       </section>
 
       {/* SAVE BAR */}
-      <div className="sticky bottom-4 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#d9a756]/35 bg-[#10131d]/95 p-4 shadow-2xl backdrop-blur-md">
-        <div className="text-xs">
+      <div className="sticky bottom-3 flex flex-col items-stretch justify-between gap-3 rounded-2xl border border-[#d9a756]/35 bg-[#10131d]/95 p-4 shadow-2xl backdrop-blur-md sm:bottom-4 sm:flex-row sm:items-center sm:gap-4">
+        <div className="min-w-0 text-xs">
           {state.message ? (
             <p
-              className={`flex items-center gap-2 font-medium ${
+              className={`flex items-start gap-2 font-medium break-words ${
                 state.ok ? "text-emerald-400" : "text-rose-400"
               }`}
             >
               {state.ok ? (
-                <CheckCircle2 className="h-4 w-4" />
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
               ) : (
-                <AlertCircle className="h-4 w-4" />
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               )}
-              {state.message}
+              <span>{state.message}</span>
             </p>
           ) : (
             <p className="text-slate-400">
@@ -417,10 +417,12 @@ export function PageSectionsFormClient({
         <button
           type="submit"
           disabled={isPending}
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#d9a756] to-[#c48d3a] px-6 py-2.5 text-xs font-semibold text-[#08070b] transition hover:brightness-110 disabled:opacity-60"
+          className="inline-flex min-h-[44px] w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#d9a756] to-[#c48d3a] px-5 py-2.5 text-center text-xs leading-snug font-semibold whitespace-normal text-[#08070b] transition hover:brightness-110 disabled:opacity-60 sm:w-auto sm:px-6"
         >
-          <Save className="h-4 w-4" />
-          {isPending ? "Publishing..." : "Save & Publish Home Page"}
+          <Save className="h-4 w-4 shrink-0" />
+          <span>
+            {isPending ? "Publishing..." : "Save & Publish Home Page"}
+          </span>
         </button>
       </div>
     </form>
