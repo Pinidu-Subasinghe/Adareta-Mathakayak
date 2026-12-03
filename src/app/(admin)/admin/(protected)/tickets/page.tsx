@@ -14,10 +14,12 @@ export default async function AdminTicketsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold text-white">Ticket Prices</h1>
-        <p className="mt-1 text-sm text-slate-400">
-          Add ticket categories and LKR prices. Every card automatically links
-          to your Tickets Ministry event page.
+        <h1 className="text-2xl font-bold text-[#350d1c] sm:text-3xl">
+          Ticket Prices
+        </h1>
+        <p className="mt-1 text-sm text-[#744b5c]">
+          Add ticket categories and LKR prices. Every card links directly to
+          your Tickets Ministry event page.
         </p>
       </div>
       <TicketManagerClient tickets={allTickets} />

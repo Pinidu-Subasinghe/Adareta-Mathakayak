@@ -122,6 +122,16 @@ export const ticketPriceSchema = z.object({
   perksText: z.string().optional().default(""),
   status: z.enum(["available", "limited", "sold_out", "coming_soon"]),
   customTicketUrl: optionalHttpsUrl,
+  cardTheme: z
+    .enum([
+      "auto",
+      "pearl_blossom",
+      "blush_rose",
+      "champagne_rose",
+      "deep_velvet",
+      "imperial_gold",
+    ])
+    .default("auto"),
   isHighlighted: z.boolean().default(false),
   displayOrder: z.coerce.number().int().min(0).max(999).default(0),
   isVisible: z.boolean().default(true),

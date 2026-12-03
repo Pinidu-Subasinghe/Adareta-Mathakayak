@@ -253,6 +253,7 @@ export async function createTicketPriceAction(
       perksText: formData.get("perksText") || "",
       status: formData.get("status") || "available",
       customTicketUrl: formData.get("customTicketUrl") || undefined,
+      cardTheme: formData.get("cardTheme") || "auto",
       isHighlighted: formData.get("isHighlighted") === "on",
       displayOrder: formData.get("displayOrder") || 0,
       isVisible: true,
@@ -280,6 +281,7 @@ export async function createTicketPriceAction(
         perks,
         status: parsed.data.status,
         customTicketUrl: parsed.data.customTicketUrl,
+        cardTheme: parsed.data.cardTheme,
         isHighlighted: parsed.data.isHighlighted,
         displayOrder: parsed.data.displayOrder,
         isVisible: parsed.data.isVisible,
@@ -324,6 +326,40 @@ export async function updateTicketPriceStatusAction(
 
     revalidateAll();
     return { ok: true, message: "Status updated." };
+  } catch (err) {
+    return formatError(err);
+  }
+}
+
+export async function updateTicketPriceThemeAction(
+  ticketId: string,
+  cardTheme:
+    | "auto"
+    | "pearl_blossom"
+    | "blush_rose"
+    | "champagne_rose"
+    | "deep_velvet"
+    | "imperial_gold"
+): Promise<ActionState> {
+  try {
+    const admin = await requireAdminAction();
+    enforceAdminRateLimit(admin.id);
+
+    await getDb()
+      .update(ticketPrices)
+      .set({ cardTheme, updatedAt: new Date() })
+      .where(eq(ticketPrices.id, ticketId));
+
+    await logAdminAction({
+      admin,
+      action: "ticket_price.theme_update",
+      entityType: "ticket_price",
+      entityId: ticketId,
+      details: { cardTheme },
+    });
+
+    revalidateAll();
+    return { ok: true, message: "Card color theme updated." };
   } catch (err) {
     return formatError(err);
   }

@@ -199,6 +199,18 @@ export const ticketPrices = pgTable(
       .notNull()
       .default("available"),
     customTicketUrl: text("custom_ticket_url"),
+    cardTheme: text("card_theme", {
+      enum: [
+        "auto",
+        "pearl_blossom",
+        "blush_rose",
+        "champagne_rose",
+        "deep_velvet",
+        "imperial_gold",
+      ],
+    })
+      .notNull()
+      .default("auto"),
     isHighlighted: boolean("is_highlighted").notNull().default(false),
     displayOrder: integer("display_order").notNull().default(0),
     isVisible: boolean("is_visible").notNull().default(true),

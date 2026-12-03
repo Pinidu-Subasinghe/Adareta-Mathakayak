@@ -17,12 +17,25 @@ import { CloudinaryUploadField } from "./CloudinaryUploadField";
 
 const initialState: ActionState = { ok: false, message: "" };
 
+const INPUT_CLS =
+  "w-full rounded-xl border border-[#d9c8d0] bg-white px-3.5 py-2.5 text-sm text-[#261019] placeholder:text-[#9c7f8c] focus:border-[#8b1840] focus:ring-2 focus:ring-[#8b1840]/15 focus:outline-none";
+
+const LABEL_CLS = "mb-1.5 block text-sm font-semibold text-[#351120]";
+
 function toDateTimeLocalValue(dateInput: Date | string): string {
   const d = new Date(dateInput);
   if (Number.isNaN(d.getTime())) return "";
   const pad = (n: number) => String(n).padStart(2, "0");
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
+
+const SECTION_JUMPS = [
+  { id: "sec-hero", label: "1. Hero" },
+  { id: "sec-countdown", label: "2. Countdown & Date" },
+  { id: "sec-tickets-link", label: "3. Tickets Ministry" },
+  { id: "sec-location", label: "4. Location & Video" },
+  { id: "sec-contact", label: "5. Contact & Socials" },
+];
 
 export function PageSectionsFormClient({
   config,
@@ -35,369 +48,421 @@ export function PageSectionsFormClient({
   );
 
   return (
-    <form action={formAction} className="space-y-6">
+    <form action={formAction} className="space-y-6 pb-8">
+      {/* Quick Section Jump Bar */}
+      <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-[#e6d7de] bg-white p-3 shadow-xs">
+        <span className="px-2 text-xs font-semibold text-[#7c5566]">
+          Jump to:
+        </span>
+        {SECTION_JUMPS.map((s) => (
+          <a
+            key={s.id}
+            href={`#${s.id}`}
+            className="rounded-xl border border-[#e6d7de] bg-[#fcf7f9] px-3 py-1.5 text-xs font-semibold text-[#5e0d29] transition hover:border-[#be185d]/40 hover:bg-[#fae9f0]"
+          >
+            {s.label}
+          </a>
+        ))}
+      </div>
+
       {/* 1. HERO SECTION */}
-      <section className="space-y-4 rounded-2xl border border-slate-800 bg-[#0e1119] p-6">
-        <div className="flex items-center gap-2 text-[#f0cf90]">
-          <Sparkles className="h-4 w-4" />
-          <h2 className="text-sm font-semibold tracking-wider uppercase">
-            1. Hero Section
-          </h2>
+      <section
+        id="sec-hero"
+        className="scroll-mt-24 space-y-5 rounded-2xl border border-[#e5d8de] bg-white p-5 shadow-xs sm:p-6"
+      >
+        <div className="flex items-center gap-2.5 border-b border-[#f0e5ea] pb-3.5">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#fdf0f5] text-[#8b1840]">
+            <Sparkles className="h-4 w-4" />
+          </span>
+          <div>
+            <h2 className="text-base font-bold text-[#350d1c]">
+              1. Hero Section
+            </h2>
+            <p className="text-xs text-[#7c5566]">
+              The first banner visitors see at the top of the Home Page.
+            </p>
+          </div>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">
-              Top Badge Text *
-            </label>
+            <label className={LABEL_CLS}>Top Badge Text *</label>
             <input
               name="badgeText"
               required
               defaultValue={config.badgeText}
               placeholder="Colombo Grand Musical Evening"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white focus:border-[#d9a756] focus:outline-none"
+              className={INPUT_CLS}
             />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">
-              Concert Title *
-            </label>
+            <label className={LABEL_CLS}>Concert Title *</label>
             <input
               name="concertTitle"
               required
               defaultValue={config.concertTitle}
               placeholder="Adareta Mathakayak"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white focus:border-[#d9a756] focus:outline-none"
+              className={INPUT_CLS}
             />
+            <p className="mt-1 text-xs text-[#7c5566]">
+              Keep &ldquo;Adareta Mathakayak&rdquo; to display the golden Sinhala
+              title automatically.
+            </p>
           </div>
         </div>
 
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-slate-300">
-            Tagline *
-          </label>
+          <label className={LABEL_CLS}>Tagline *</label>
           <input
             name="tagline"
             required
             defaultValue={config.tagline}
-            className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white focus:border-[#d9a756] focus:outline-none"
+            className={INPUT_CLS}
           />
         </div>
 
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-slate-300">
-            Hero Description *
-          </label>
+          <label className={LABEL_CLS}>Hero Description *</label>
           <textarea
             name="heroDescription"
             required
-            rows={2}
+            rows={3}
             defaultValue={config.heroDescription}
-            className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white focus:border-[#d9a756] focus:outline-none"
+            className={INPUT_CLS}
           />
         </div>
 
         <CloudinaryUploadField
           name="heroImageUrl"
           subfolder="hero"
-          label="Hero Banner Image (Cloudinary Upload or HTTPS URL)"
+          label="Hero Banner Image (Optional)"
           defaultValue={config.heroImageUrl ?? ""}
         />
       </section>
 
       {/* 2. COUNTDOWN + DATE & TIME */}
-      <section className="space-y-4 rounded-2xl border border-slate-800 bg-[#0e1119] p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-[#f0cf90]">
-            <CalendarClock className="h-4 w-4" />
-            <h2 className="text-sm font-semibold tracking-wider uppercase">
-              2. Countdown &amp; Date / Time
-            </h2>
+      <section
+        id="sec-countdown"
+        className="scroll-mt-24 space-y-5 rounded-2xl border border-[#e5d8de] bg-white p-5 shadow-xs sm:p-6"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#f0e5ea] pb-3.5">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#fdf0f5] text-[#8b1840]">
+              <CalendarClock className="h-4 w-4" />
+            </span>
+            <div>
+              <h2 className="text-base font-bold text-[#350d1c]">
+                2. Countdown &amp; Date / Time
+              </h2>
+              <p className="text-xs text-[#7c5566]">
+                Controls the velvet countdown banner and concert schedule.
+              </p>
+            </div>
           </div>
 
-          <label className="flex items-center gap-2 text-xs text-slate-300">
+          <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#e5d8de] bg-[#fcf7f9] px-3.5 py-2 text-xs font-semibold text-[#47081e]">
             <input
               type="checkbox"
               name="showCountdown"
               defaultChecked={config.showCountdown}
-              className="h-4 w-4 accent-[#d9a756]"
+              className="h-4 w-4 accent-[#7c1438]"
             />
-            Show Live Countdown Timer
+            Show Live Countdown
           </label>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-3">
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">
-              Concert Date &amp; Start Time *
-            </label>
+            <label className={LABEL_CLS}>Concert Date &amp; Time *</label>
             <input
               type="datetime-local"
               name="eventDateTime"
               required
               defaultValue={toDateTimeLocalValue(config.eventDateTime)}
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white focus:border-[#d9a756] focus:outline-none"
+              className={INPUT_CLS}
             />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">
-              Gates Open Time
-            </label>
+            <label className={LABEL_CLS}>Gates Open Time</label>
             <input
               name="gatesOpenTime"
               defaultValue={config.gatesOpenTime ?? ""}
               placeholder="5:30 PM"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white focus:border-[#d9a756] focus:outline-none"
+              className={INPUT_CLS}
             />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">
-              Status Heading (e.g. Tickets On Sale)
-            </label>
+            <label className={LABEL_CLS}>Status Badge</label>
             <input
               name="eventStatusLabel"
               defaultValue={config.eventStatusLabel ?? ""}
               placeholder="Tickets On Sale Now"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white focus:border-[#d9a756] focus:outline-none"
+              className={INPUT_CLS}
             />
           </div>
         </div>
       </section>
 
       {/* 3. TICKETS MINISTRY LINK */}
-      <section className="space-y-4 rounded-2xl border border-slate-800 bg-[#0e1119] p-6">
-        <div className="flex items-center gap-2 text-[#f0cf90]">
-          <Ticket className="h-4 w-4" />
-          <h2 className="text-sm font-semibold tracking-wider uppercase">
-            3. Tickets Ministry Main Link
-          </h2>
+      <section
+        id="sec-tickets-link"
+        className="scroll-mt-24 space-y-5 rounded-2xl border border-[#e5d8de] bg-white p-5 shadow-xs sm:p-6"
+      >
+        <div className="flex items-center gap-2.5 border-b border-[#f0e5ea] pb-3.5">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#fdf0f5] text-[#8b1840]">
+            <Ticket className="h-4 w-4" />
+          </span>
+          <div>
+            <h2 className="text-base font-bold text-[#350d1c]">
+              3. Tickets Ministry Main Link
+            </h2>
+            <p className="text-xs text-[#7c5566]">
+              Every &ldquo;Buy Tickets&rdquo; button on the site links directly
+              to this URL.
+            </p>
+          </div>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">
-              Tickets Ministry Main Event URL (HTTPS)
+            <label className={LABEL_CLS}>
+              Tickets Ministry Event URL (HTTPS)
             </label>
             <input
               type="url"
               name="ticketsMinistryUrl"
               defaultValue={config.ticketsMinistryUrl ?? ""}
               placeholder="https://ticketsministry.com/concerts/adareta-mathakayak"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white focus:border-[#d9a756] focus:outline-none"
+              className={INPUT_CLS}
             />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">
-              Buy Button Label *
-            </label>
+            <label className={LABEL_CLS}>Buy Button Label *</label>
             <input
               name="ticketsButtonLabel"
               required
               defaultValue={config.ticketsButtonLabel}
               placeholder="Buy Tickets on Tickets Ministry"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white focus:border-[#d9a756] focus:outline-none"
+              className={INPUT_CLS}
             />
           </div>
         </div>
 
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-slate-300">
-            Tickets Section Note *
-          </label>
+          <label className={LABEL_CLS}>Tickets Section Note *</label>
           <input
             name="ticketsSectionNote"
             required
             defaultValue={config.ticketsSectionNote}
-            className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white focus:border-[#d9a756] focus:outline-none"
+            className={INPUT_CLS}
           />
         </div>
       </section>
 
       {/* 4. LOCATION & TEASER VIDEO */}
-      <section className="space-y-4 rounded-2xl border border-slate-800 bg-[#0e1119] p-6">
-        <div className="flex items-center gap-2 text-[#f0cf90]">
-          <MapPin className="h-4 w-4" />
-          <h2 className="text-sm font-semibold tracking-wider uppercase">
-            4. Location &amp; Teaser Video
-          </h2>
+      <section
+        id="sec-location"
+        className="scroll-mt-24 space-y-5 rounded-2xl border border-[#e5d8de] bg-white p-5 shadow-xs sm:p-6"
+      >
+        <div className="flex items-center gap-2.5 border-b border-[#f0e5ea] pb-3.5">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#fdf0f5] text-[#8b1840]">
+            <MapPin className="h-4 w-4" />
+          </span>
+          <div>
+            <h2 className="text-base font-bold text-[#350d1c]">
+              4. Location &amp; Teaser Video
+            </h2>
+            <p className="text-xs text-[#7c5566]">
+              Venue details, Google Maps link, and optional YouTube/Vimeo promo
+              video.
+            </p>
+          </div>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">
-              Venue Name *
-            </label>
+            <label className={LABEL_CLS}>Venue Name *</label>
             <input
               name="venueName"
               required
               defaultValue={config.venueName}
               placeholder="Nelum Pokuna Outdoor Arena"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white focus:border-[#d9a756] focus:outline-none"
+              className={INPUT_CLS}
             />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">
-              Venue Address
-            </label>
+            <label className={LABEL_CLS}>Venue Address</label>
             <input
               name="venueAddress"
               defaultValue={config.venueAddress ?? ""}
               placeholder="Colombo 07, Sri Lanka"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white focus:border-[#d9a756] focus:outline-none"
+              className={INPUT_CLS}
             />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">
-              Google Maps Link (HTTPS)
-            </label>
+            <label className={LABEL_CLS}>Google Maps Link (HTTPS)</label>
             <input
               type="url"
               name="venueMapUrl"
               defaultValue={config.venueMapUrl ?? ""}
               placeholder="https://maps.google.com/..."
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white focus:border-[#d9a756] focus:outline-none"
+              className={INPUT_CLS}
             />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">
-              Teaser Video Link (YouTube or Vimeo HTTPS)
+            <label className={LABEL_CLS}>
+              Teaser Video Link (YouTube / Vimeo)
             </label>
             <input
               type="url"
               name="teaserVideoEmbedUrl"
               defaultValue={config.teaserVideoEmbedUrl ?? ""}
               placeholder="https://www.youtube.com/watch?v=..."
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white focus:border-[#d9a756] focus:outline-none"
+              className={INPUT_CLS}
             />
           </div>
         </div>
 
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-slate-300">
-            Parking / Venue Notes
-          </label>
+          <label className={LABEL_CLS}>Parking / Venue Notes</label>
           <input
             name="venueNotes"
             defaultValue={config.venueNotes ?? ""}
-            className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white focus:border-[#d9a756] focus:outline-none"
+            className={INPUT_CLS}
           />
         </div>
       </section>
 
-      {/* 5. CONTACT, SOCIALS & SECTION TOGGLES */}
-      <section className="space-y-4 rounded-2xl border border-slate-800 bg-[#0e1119] p-6">
-        <div className="flex items-center gap-2 text-[#f0cf90]">
-          <Phone className="h-4 w-4" />
-          <h2 className="text-sm font-semibold tracking-wider uppercase">
-            5. Contact, Socials &amp; Visibility
-          </h2>
+      {/* 5. CONTACT, SOCIALS & VISIBILITY */}
+      <section
+        id="sec-contact"
+        className="scroll-mt-24 space-y-5 rounded-2xl border border-[#e5d8de] bg-white p-5 shadow-xs sm:p-6"
+      >
+        <div className="flex items-center gap-2.5 border-b border-[#f0e5ea] pb-3.5">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#fdf0f5] text-[#8b1840]">
+            <Phone className="h-4 w-4" />
+          </span>
+          <div>
+            <h2 className="text-base font-bold text-[#350d1c]">
+              5. Contact, Socials &amp; Section Visibility
+            </h2>
+            <p className="text-xs text-[#7c5566]">
+              Footer contact information and section ON/OFF toggles.
+            </p>
+          </div>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-3">
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">
-              Contact Email
-            </label>
+            <label className={LABEL_CLS}>Contact Email</label>
             <input
               type="email"
               name="contactEmail"
               defaultValue={config.contactEmail ?? ""}
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white focus:border-[#d9a756] focus:outline-none"
+              className={INPUT_CLS}
             />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">
-              Contact Phone
-            </label>
+            <label className={LABEL_CLS}>Contact Phone</label>
             <input
               name="contactPhone"
               defaultValue={config.contactPhone ?? ""}
               placeholder="+94 77 123 4567"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white focus:border-[#d9a756] focus:outline-none"
+              className={INPUT_CLS}
             />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">
-              WhatsApp Number
-            </label>
+            <label className={LABEL_CLS}>WhatsApp Number</label>
             <input
               name="whatsappNumber"
               defaultValue={config.whatsappNumber ?? ""}
               placeholder="+94771234567"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white focus:border-[#d9a756] focus:outline-none"
+              className={INPUT_CLS}
             />
           </div>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <input
-            type="url"
-            name="instagramUrl"
-            defaultValue={config.instagramUrl ?? ""}
-            placeholder="Instagram URL (https://...)"
-            className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white placeholder:text-slate-500 focus:border-[#d9a756] focus:outline-none"
-          />
-          <input
-            type="url"
-            name="facebookUrl"
-            defaultValue={config.facebookUrl ?? ""}
-            placeholder="Facebook URL (https://...)"
-            className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white placeholder:text-slate-500 focus:border-[#d9a756] focus:outline-none"
-          />
-          <input
-            type="url"
-            name="youtubeUrl"
-            defaultValue={config.youtubeUrl ?? ""}
-            placeholder="YouTube URL (https://...)"
-            className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white placeholder:text-slate-500 focus:border-[#d9a756] focus:outline-none"
-          />
-          <input
-            type="url"
-            name="tiktokUrl"
-            defaultValue={config.tiktokUrl ?? ""}
-            placeholder="TikTok URL (https://...)"
-            className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white placeholder:text-slate-500 focus:border-[#d9a756] focus:outline-none"
-          />
+          <div>
+            <label className={LABEL_CLS}>Instagram URL</label>
+            <input
+              type="url"
+              name="instagramUrl"
+              defaultValue={config.instagramUrl ?? ""}
+              placeholder="https://instagram.com/..."
+              className={INPUT_CLS}
+            />
+          </div>
+          <div>
+            <label className={LABEL_CLS}>Facebook URL</label>
+            <input
+              type="url"
+              name="facebookUrl"
+              defaultValue={config.facebookUrl ?? ""}
+              placeholder="https://facebook.com/..."
+              className={INPUT_CLS}
+            />
+          </div>
+          <div>
+            <label className={LABEL_CLS}>YouTube URL</label>
+            <input
+              type="url"
+              name="youtubeUrl"
+              defaultValue={config.youtubeUrl ?? ""}
+              placeholder="https://youtube.com/..."
+              className={INPUT_CLS}
+            />
+          </div>
+          <div>
+            <label className={LABEL_CLS}>TikTok URL</label>
+            <input
+              type="url"
+              name="tiktokUrl"
+              defaultValue={config.tiktokUrl ?? ""}
+              placeholder="https://tiktok.com/..."
+              className={INPUT_CLS}
+            />
+          </div>
         </div>
 
-        <div className="flex flex-wrap gap-6 pt-2 text-xs text-slate-300">
-          <label className="flex items-center gap-2">
+        <div className="flex flex-wrap gap-3 pt-1">
+          <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#e5d8de] bg-[#fcf7f9] px-3.5 py-2 text-xs font-semibold text-[#47081e]">
             <input
               type="checkbox"
               name="showLineupSection"
               defaultChecked={config.showLineupSection}
-              className="h-4 w-4 accent-[#d9a756]"
+              className="h-4 w-4 accent-[#7c1438]"
             />
             Show Artist Lineup Section
           </label>
-          <label className="flex items-center gap-2">
+          <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#e5d8de] bg-[#fcf7f9] px-3.5 py-2 text-xs font-semibold text-[#47081e]">
             <input
               type="checkbox"
               name="showGallerySection"
               defaultChecked={config.showGallerySection}
-              className="h-4 w-4 accent-[#d9a756]"
+              className="h-4 w-4 accent-[#7c1438]"
             />
             Show Gallery Section
           </label>
         </div>
       </section>
 
-      {/* SAVE BAR */}
-      <div className="sticky bottom-3 flex flex-col items-stretch justify-between gap-3 rounded-2xl border border-[#d9a756]/35 bg-[#10131d]/95 p-4 shadow-2xl backdrop-blur-md sm:bottom-4 sm:flex-row sm:items-center sm:gap-4">
-        <div className="min-w-0 text-xs">
+      {/* STICKY SAVE BAR */}
+      <div className="sticky bottom-3 z-20 flex flex-col items-stretch justify-between gap-3 rounded-2xl border border-[#8b1840]/25 bg-white/95 p-4 shadow-xl shadow-[#520b23]/12 backdrop-blur-md sm:bottom-4 sm:flex-row sm:items-center sm:gap-4">
+        <div className="min-w-0 text-sm">
           {state.message ? (
             <p
-              className={`flex items-start gap-2 font-medium break-words ${
-                state.ok ? "text-emerald-400" : "text-rose-400"
+              className={`flex items-start gap-2 font-semibold break-words ${
+                state.ok ? "text-emerald-700" : "text-rose-700"
               }`}
             >
               {state.ok ? (
@@ -408,8 +473,9 @@ export function PageSectionsFormClient({
               <span>{state.message}</span>
             </p>
           ) : (
-            <p className="text-slate-400">
-              All edits go live immediately on the public Home Page.
+            <p className="text-xs font-medium text-[#6f4858]">
+              Click Save to publish your changes immediately to the live
+              website.
             </p>
           )}
         </div>
@@ -417,7 +483,7 @@ export function PageSectionsFormClient({
         <button
           type="submit"
           disabled={isPending}
-          className="inline-flex min-h-[44px] w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#d9a756] to-[#c48d3a] px-5 py-2.5 text-center text-xs leading-snug font-semibold whitespace-normal text-[#08070b] transition hover:brightness-110 disabled:opacity-60 sm:w-auto sm:px-6"
+          className="velvet-button inline-flex min-h-[44px] w-full shrink-0 items-center justify-center gap-2 rounded-xl px-6 py-2.5 text-center text-sm font-semibold whitespace-normal text-white transition active:scale-95 disabled:opacity-60 sm:w-auto"
         >
           <Save className="h-4 w-4 shrink-0" />
           <span>

@@ -3,7 +3,13 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { AlertCircle, ArrowLeft, Loader2, Lock, ShieldCheck } from "lucide-react";
+import {
+  AlertCircle,
+  ArrowLeft,
+  Loader2,
+  Lock,
+  ShieldCheck,
+} from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 
 export default function AdminLoginPage() {
@@ -25,7 +31,6 @@ export default function AdminLoginPage() {
       });
 
       if (result.error) {
-        // Generic error prevents account enumeration
         setError("Invalid email or password. Please verify your credentials.");
         setLoading(false);
         return;
@@ -42,16 +47,16 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#08090e] px-4 py-12 text-slate-100">
-      <div className="w-full max-w-md rounded-3xl border border-slate-800 bg-[#0e1119] p-8 shadow-2xl">
-        <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-[#d9a756]/40 bg-[#d9a756]/15 text-[#f0cf90]">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-[#fff9fb] via-[#f9edf2] to-[#f4e4eb] px-4 py-12 text-[#261019]">
+      <div className="w-full max-w-md rounded-3xl border border-[#e3d3da] bg-white p-7 shadow-xl shadow-[#6b1031]/10 sm:p-8">
+        <div className="mb-7 text-center">
+          <div className="velvet-gradient mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl text-[#fff5e1] shadow-md">
             <ShieldCheck className="h-6 w-6" />
           </div>
-          <h1 className="text-2xl font-semibold tracking-tight text-white">
+          <h1 className="text-2xl font-bold tracking-tight text-[#350d1c]">
             Admin Control Panel
           </h1>
-          <p className="mt-1.5 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-[#744b5c]">
             Adareta Mathakayak — Authorized Organizers Only
           </p>
         </div>
@@ -60,7 +65,7 @@ export default function AdminLoginPage() {
           <div>
             <label
               htmlFor="email"
-              className="mb-1.5 block text-xs font-medium text-slate-300"
+              className="mb-1.5 block text-sm font-semibold text-[#351120]"
             >
               Admin Email
             </label>
@@ -72,14 +77,14 @@ export default function AdminLoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="admin@adaretamathakayak.lk"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-[#d9a756] focus:outline-none"
+              className="w-full rounded-xl border border-[#d9c8d0] bg-white px-4 py-2.5 text-sm text-[#261019] placeholder:text-[#9c7f8c] focus:border-[#8b1840] focus:ring-2 focus:ring-[#8b1840]/15 focus:outline-none"
             />
           </div>
 
           <div>
             <label
               htmlFor="password"
-              className="mb-1.5 block text-xs font-medium text-slate-300"
+              className="mb-1.5 block text-sm font-semibold text-[#351120]"
             >
               Password
             </label>
@@ -92,12 +97,12 @@ export default function AdminLoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••••••"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-[#d9a756] focus:outline-none"
+              className="w-full rounded-xl border border-[#d9c8d0] bg-white px-4 py-2.5 text-sm text-[#261019] placeholder:text-[#9c7f8c] focus:border-[#8b1840] focus:ring-2 focus:ring-[#8b1840]/15 focus:outline-none"
             />
           </div>
 
           {error && (
-            <div className="flex items-start gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-300">
+            <div className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs font-medium text-rose-700">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{error}</span>
             </div>
@@ -106,7 +111,7 @@ export default function AdminLoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#d9a756] to-[#c48d3a] px-4 py-3 text-sm font-semibold text-[#08070b] transition hover:brightness-110 disabled:opacity-60"
+            className="velvet-button flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold text-white transition active:scale-95 disabled:opacity-60"
           >
             {loading ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -117,10 +122,10 @@ export default function AdminLoginPage() {
           </button>
         </form>
 
-        <div className="mt-6 border-t border-slate-800 pt-5 text-center">
+        <div className="mt-6 border-t border-[#efe4e9] pt-5 text-center">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs text-slate-400 transition hover:text-[#f0cf90]"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#7c1438] transition hover:underline"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to Public Concert Website

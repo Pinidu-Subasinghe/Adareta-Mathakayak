@@ -14,9 +14,11 @@ export default async function AdminArtistsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold text-white">Artist Lineup</h1>
-        <p className="mt-1 text-sm text-slate-400">
-          Add or remove performing artists shown on the Home Page.
+        <h1 className="text-2xl font-bold text-[#350d1c] sm:text-3xl">
+          Artist Lineup
+        </h1>
+        <p className="mt-1 text-sm text-[#744b5c]">
+          Add, hide, or remove performing artists displayed on the Home Page.
         </p>
       </div>
       <ArtistManagerClient artists={allArtists} />

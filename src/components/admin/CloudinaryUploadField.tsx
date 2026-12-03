@@ -1,7 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { Upload, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
+import {
+  AlertCircle,
+  CheckCircle2,
+  Loader2,
+  Trash2,
+  Upload,
+} from "lucide-react";
 
 interface CloudinaryUploadFieldProps {
   name: string;
@@ -92,8 +98,8 @@ export function CloudinaryUploadField({
   }
 
   return (
-    <div className="space-y-2">
-      <label className="block text-xs font-medium text-slate-300">
+    <div className="space-y-2.5">
+      <label className="block text-sm font-semibold text-[#351120]">
         {label}
       </label>
 
@@ -107,14 +113,14 @@ export function CloudinaryUploadField({
             setUploaded(false);
           }}
           placeholder={placeholder}
-          className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white placeholder:text-slate-500 focus:border-[#d9a756] focus:outline-none"
+          className="w-full rounded-xl border border-[#d9c8d0] bg-white px-3.5 py-2.5 text-sm text-[#261019] placeholder:text-[#9c7f8c] focus:border-[#8b1840] focus:ring-2 focus:ring-[#8b1840]/15 focus:outline-none"
         />
 
         {publicIdFieldName && (
           <input type="hidden" name={publicIdFieldName} value={publicId} />
         )}
 
-        <label className="inline-flex min-h-[40px] w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#d9a756]/40 bg-[#d9a756]/10 px-4 py-2 text-center text-xs font-semibold whitespace-nowrap text-[#f0cf90] transition hover:bg-[#d9a756]/20 sm:w-auto">
+        <label className="inline-flex min-h-[42px] w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#8b1840]/25 bg-[#fdf0f5] px-4 py-2 text-center text-xs font-semibold whitespace-nowrap text-[#7c1438] transition hover:bg-[#fae2ec] sm:w-auto">
           {uploading ? (
             <Loader2 className="h-4 w-4 animate-spin" />
           ) : (
@@ -131,15 +137,45 @@ export function CloudinaryUploadField({
         </label>
       </div>
 
+      {/* Live Image Preview */}
+      {url && url.startsWith("https://") && (
+        <div className="flex items-center gap-3 rounded-xl border border-[#e7dae0] bg-[#fcf9fa] p-2.5">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={url}
+            alt="Preview"
+            className="h-14 w-20 shrink-0 rounded-lg border border-[#e7dae0] object-cover"
+          />
+          <div className="min-w-0 flex-1">
+            <p className="text-xs font-semibold text-[#351120]">
+              Image Selected
+            </p>
+            <p className="truncate text-[11px] text-[#7c5566]">{url}</p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setUrl("");
+              setPublicId("");
+              setUploaded(false);
+            }}
+            className="shrink-0 rounded-lg border border-rose-200 bg-rose-50 p-2 text-rose-700 transition hover:bg-rose-100"
+            title="Remove image"
+          >
+            <Trash2 className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      )}
+
       {uploaded && (
-        <p className="flex items-center gap-1.5 text-xs text-emerald-400">
-          <CheckCircle2 className="h-3.5 w-3.5" />
-          Signed Cloudinary upload succeeded.
+        <p className="flex items-center gap-1.5 text-xs font-medium text-emerald-700">
+          <CheckCircle2 className="h-4 w-4 shrink-0" />
+          Image uploaded to Cloudinary successfully! Remember to click Save.
         </p>
       )}
       {error && (
-        <p className="flex items-center gap-1.5 text-xs text-rose-400">
-          <AlertCircle className="h-3.5 w-3.5" />
+        <p className="flex items-center gap-1.5 text-xs font-medium text-rose-700">
+          <AlertCircle className="h-4 w-4 shrink-0" />
           {error}
         </p>
       )}

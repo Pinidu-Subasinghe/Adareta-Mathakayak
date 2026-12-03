@@ -23,7 +23,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={isiIndee.variable}>
+    <html lang="en" data-scroll-behavior="smooth" className={isiIndee.variable}>
       <body className="min-h-screen bg-[#fff9fb] text-[#321220] antialiased selection:bg-[#f9a8d4]/45 selection:text-[#6d1130]">
         {children}
       </body>
